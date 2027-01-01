@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Night Voyage">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1c1248">
+<title>Night Voyage</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22e-bgr%22%20cx%3D%2275%25%22%20cy%3D%2215%25%22%20r%3D%2295%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236a2fb8%22/%3E%3Cstop%20offset%3D%22.42%22%20stop-color%3D%22%232a1457%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a0f30%22/%3E%3C/radialGradient%3E%3CclipPath%20id%3D%22e-rr%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path%3D%22url%28%23e-rr%29%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22url%28%23e-bgr%29%22/%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22e-sea%22%20cx%3D%2240%25%22%20cy%3D%2230%25%22%20r%3D%2275%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233f7bff%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%231a3f9e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d1c5c%22/%3E%3C/radialGradient%3E%20%3ClinearGradient%20id%3D%22e-die%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffe49a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff9f43%22/%3E%3C/linearGradient%3E%20%3ClinearGradient%20id%3D%22e-plane%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22/%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23eee6ff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9b3ff%22/%3E%3C/linearGradient%3E%20%3Cfilter%20id%3D%22e-glow%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2216%22/%3E%3C/filter%3E%20%3Cfilter%20id%3D%22e-soft%22%20x%3D%22-20%25%22%20y%3D%22-20%25%22%20width%3D%22140%25%22%20height%3D%22140%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%228%22/%3E%3C/filter%3E%20%3CclipPath%20id%3D%22e-clip%22%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22380%22%20r%3D%22190%22/%3E%3C/clipPath%3E%20%3C/defs%3E%20%3Cg%20fill%3D%22%23ffffff%22%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2250%22%20r%3D%222%22%20opacity%3D%22.8%22/%3E%3Ccircle%20cx%3D%22250%22%20cy%3D%2230%22%20r%3D%221.6%22%20opacity%3D%22.7%22/%3E%3Ccircle%20cx%3D%22480%22%20cy%3D%22200%22%20r%3D%222%22%20opacity%3D%22.8%22/%3E%3Ccircle%20cx%3D%22470%22%20cy%3D%22480%22%20r%3D%221.6%22%20opacity%3D%22.6%22/%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22120%22%20r%3D%221.4%22%20opacity%3D%22.6%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22170%22%20r%3D%221.5%22%20opacity%3D%22.6%22/%3E%3C/g%3E%20%3Ccircle%20cx%3D%22150%22%20cy%3D%22380%22%20r%3D%22200%22%20fill%3D%22%239b6bff%22%20opacity%3D%22.55%22%20filter%3D%22url%28%23e-glow%29%22/%3E%20%3Ccircle%20cx%3D%22150%22%20cy%3D%22380%22%20r%3D%22190%22%20fill%3D%22url%28%23e-sea%29%22/%3E%20%3Cg%20clip-path%3D%22url%28%23e-clip%29%22%3E%20%3Cpath%20d%3D%22M40%20290%20C80%20250%20150%20255%20170%20290%20C188%20322%20160%20345%20135%20360%20C105%20378%2095%20415%2060%20410%20C25%20405%2015%20325%2040%20290%20Z%22%20fill%3D%22%236fd3ff%22%20opacity%3D%22.35%22/%3E%20%3Cpath%20d%3D%22M200%20240%20C250%20228%20310%20260%20318%20305%20C325%20345%20285%20355%20262%20382%20C242%20405%20255%20450%20225%20468%20C198%20484%20180%20440%20192%20405%20C202%20375%20178%20360%20184%20325%20C190%20290%20165%20250%20200%20240%20Z%22%20fill%3D%22%236fd3ff%22%20opacity%3D%22.35%22/%3E%20%3Cellipse%20cx%3D%22150%22%20cy%3D%22380%22%20rx%3D%22190%22%20ry%3D%2270%22%20fill%3D%22none%22%20stroke%3D%22%23bfe6ff%22%20stroke-width%3D%221.5%22%20opacity%3D%22.25%22/%3E%20%3Cellipse%20cx%3D%22150%22%20cy%3D%22380%22%20rx%3D%2275%22%20ry%3D%22190%22%20fill%3D%22none%22%20stroke%3D%22%23bfe6ff%22%20stroke-width%3D%221.5%22%20opacity%3D%22.25%22/%3E%20%3C/g%3E%20%3Ccircle%20cx%3D%22150%22%20cy%3D%22380%22%20r%3D%22190%22%20fill%3D%22none%22%20stroke%3D%22%23c9a8ff%22%20stroke-width%3D%223%22%20opacity%3D%22.8%22/%3E%20%3Cg%20fill%3D%22%23fff3c4%22%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%22300%22%20r%3D%226%22/%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22300%22%20r%3D%226%22/%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22420%22%20r%3D%226%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%28446%20304%29%20rotate%28-16%29%22%3E%20%3Crect%20x%3D%22-46%22%20y%3D%22-46%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2218%22%20fill%3D%22%237a3d00%22%20opacity%3D%22.45%22%20transform%3D%22translate%284%207%29%22/%3E%20%3Crect%20x%3D%22-46%22%20y%3D%22-46%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2218%22%20fill%3D%22url%28%23e-die%29%22%20stroke%3D%22%23fff4cf%22%20stroke-width%3D%222.5%22/%3E%20%3Cg%20fill%3D%22%232a1457%22%3E%3Ccircle%20cx%3D%22-22%22%20cy%3D%22-22%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%22-22%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%22-22%22%20cy%3D%2222%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%228%22/%3E%3C/g%3E%20%3C/g%3E%20%3Cg%20stroke%3D%22%23ffd166%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20opacity%3D%22.9%22%3E%20%3Cpath%20d%3D%22M150%20390%20L-20%20560%22%20stroke-width%3D%225%22%20stroke-dasharray%3D%222%2014%22/%3E%20%3Cpath%20d%3D%22M70%20300%20L-60%20430%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%222%2012%22%20opacity%3D%22.7%22/%3E%20%3Cpath%20d%3D%22M225%20470%20L100%20600%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%222%2012%22%20opacity%3D%22.7%22/%3E%20%3C/g%3E%20%3Cg%20transform%3D%22translate%28270%20250%29%20rotate%2845%29%20scale%281.15%29%22%3E%20%3Cg%20transform%3D%22translate%2814%2018%29%22%20fill%3D%22%230a0620%22%20opacity%3D%22.45%22%20filter%3D%22url%28%23e-soft%29%22%3E%20%3Cpath%20d%3D%22M0%20-200%20C12%20-200%2018%20-185%2018%20-165%20L18%20-40%20L190%2040%20L190%2070%20L18%2030%20L16%20130%20L70%20170%20L70%20190%20L10%20178%20L0%20200%20L-10%20178%20L-70%20190%20L-70%20170%20L-16%20130%20L-18%2030%20L-190%2070%20L-190%2040%20L-18%20-40%20L-18%20-165%20C-18%20-185%20-12%20-200%200%20-200%20Z%22/%3E%20%3C/g%3E%20%3Cpath%20d%3D%22M0%20-200%20C12%20-200%2018%20-185%2018%20-165%20L18%20-40%20L190%2040%20L190%2070%20L18%2030%20L16%20130%20L70%20170%20L70%20190%20L10%20178%20L0%20200%20L-10%20178%20L-70%20190%20L-70%20170%20L-16%20130%20L-18%2030%20L-190%2070%20L-190%2040%20L-18%20-40%20L-18%20-165%20C-18%20-185%20-12%20-200%200%20-200%20Z%22%20fill%3D%22url%28%23e-plane%29%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cg%20fill%3D%22%23b57bff%22%3E%3Crect%20x%3D%2262%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2240%22%20rx%3D%228%22/%3E%3Crect%20x%3D%22-78%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2240%22%20rx%3D%228%22/%3E%3Crect%20x%3D%22122%22%20y%3D%2230%22%20width%3D%2214%22%20height%3D%2232%22%20rx%3D%227%22/%3E%3Crect%20x%3D%22-136%22%20y%3D%2230%22%20width%3D%2214%22%20height%3D%2232%22%20rx%3D%227%22/%3E%3C/g%3E%20%3Cpath%20d%3D%22M-7%20-170%20C-7%20-180%207%20-180%207%20-170%20L7%20-158%20L-7%20-158%20Z%22%20fill%3D%22%232a1457%22/%3E%20%3Cpath%20d%3D%22M0%20-140%20L0%20150%22%20stroke%3D%22%23c9b3ff%22%20stroke-width%3D%222%22%20opacity%3D%22.6%22/%3E%20%3Cpath%20d%3D%22M-2%20120%20L2%20120%20L4%20178%20L-4%20178%20Z%22%20fill%3D%22%23ffd166%22/%3E%20%3C/g%3E%20%3C/g%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="alternate icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22e-bgr%22%20cx%3D%2275%25%22%20cy%3D%2215%25%22%20r%3D%2295%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236a2fb8%22/%3E%3Cstop%20offset%3D%22.42%22%20stop-color%3D%22%232a1457%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a0f30%22/%3E%3C/radialGradient%3E%3CclipPath%20id%3D%22e-rr%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path%3D%22url%28%23e-rr%29%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22url%28%23e-bgr%29%22/%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22e-sea%22%20cx%3D%2240%25%22%20cy%3D%2230%25%22%20r%3D%2275%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233f7bff%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%231a3f9e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d1c5c%22/%3E%3C/radialGradient%3E%20%3ClinearGradient%20id%3D%22e-die%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffe49a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff9f43%22/%3E%3C/linearGradient%3E%20%3ClinearGradient%20id%3D%22e-plane%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22/%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23eee6ff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9b3ff%22/%3E%3C/linearGradient%3E%20%3Cfilter%20id%3D%22e-glow%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2216%22/%3E%3C/filter%3E%20%3Cfilter%20id%3D%22e-soft%22%20x%3D%22-20%25%22%20y%3D%22-20%25%22%20width%3D%22140%25%22%20height%3D%22140%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%228%22/%3E%3C/filter%3E%20%3CclipPath%20id%3D%22e-clip%22%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22380%22%20r%3D%22190%22/%3E%3C/clipPath%3E%20%3C/defs%3E%20%3Cg%20fill%3D%22%23ffffff%22%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2250%22%20r%3D%222%22%20opacity%3D%22.8%22/%3E%3Ccircle%20cx%3D%22250%22%20cy%3D%2230%22%20r%3D%221.6%22%20opacity%3D%22.7%22/%3E%3Ccircle%20cx%3D%22480%22%20cy%3D%22200%22%20r%3D%222%22%20opacity%3D%22.8%22/%3E%3Ccircle%20cx%3D%22470%22%20cy%3D%22480%22%20r%3D%221.6%22%20opacity%3D%22.6%22/%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22120%22%20r%3D%221.4%22%20opacity%3D%22.6%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22170%22%20r%3D%221.5%22%20opacity%3D%22.6%22/%3E%3C/g%3E%20%3Ccircle%20cx%3D%22150%22%20cy%3D%22380%22%20r%3D%22200%22%20fill%3D%22%239b6bff%22%20opacity%3D%22.55%22%20filter%3D%22url%28%23e-glow%29%22/%3E%20%3Ccircle%20cx%3D%22150%22%20cy%3D%22380%22%20r%3D%22190%22%20fill%3D%22url%28%23e-sea%29%22/%3E%20%3Cg%20clip-path%3D%22url%28%23e-clip%29%22%3E%20%3Cpath%20d%3D%22M40%20290%20C80%20250%20150%20255%20170%20290%20C188%20322%20160%20345%20135%20360%20C105%20378%2095%20415%2060%20410%20C25%20405%2015%20325%2040%20290%20Z%22%20fill%3D%22%236fd3ff%22%20opacity%3D%22.35%22/%3E%20%3Cpath%20d%3D%22M200%20240%20C250%20228%20310%20260%20318%20305%20C325%20345%20285%20355%20262%20382%20C242%20405%20255%20450%20225%20468%20C198%20484%20180%20440%20192%20405%20C202%20375%20178%20360%20184%20325%20C190%20290%20165%20250%20200%20240%20Z%22%20fill%3D%22%236fd3ff%22%20opacity%3D%22.35%22/%3E%20%3Cellipse%20cx%3D%22150%22%20cy%3D%22380%22%20rx%3D%22190%22%20ry%3D%2270%22%20fill%3D%22none%22%20stroke%3D%22%23bfe6ff%22%20stroke-width%3D%221.5%22%20opacity%3D%22.25%22/%3E%20%3Cellipse%20cx%3D%22150%22%20cy%3D%22380%22%20rx%3D%2275%22%20ry%3D%22190%22%20fill%3D%22none%22%20stroke%3D%22%23bfe6ff%22%20stroke-width%3D%221.5%22%20opacity%3D%22.25%22/%3E%20%3C/g%3E%20%3Ccircle%20cx%3D%22150%22%20cy%3D%22380%22%20r%3D%22190%22%20fill%3D%22none%22%20stroke%3D%22%23c9a8ff%22%20stroke-width%3D%223%22%20opacity%3D%22.8%22/%3E%20%3Cg%20fill%3D%22%23fff3c4%22%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%22300%22%20r%3D%226%22/%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22300%22%20r%3D%226%22/%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22420%22%20r%3D%226%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%28446%20304%29%20rotate%28-16%29%22%3E%20%3Crect%20x%3D%22-46%22%20y%3D%22-46%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2218%22%20fill%3D%22%237a3d00%22%20opacity%3D%22.45%22%20transform%3D%22translate%284%207%29%22/%3E%20%3Crect%20x%3D%22-46%22%20y%3D%22-46%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2218%22%20fill%3D%22url%28%23e-die%29%22%20stroke%3D%22%23fff4cf%22%20stroke-width%3D%222.5%22/%3E%20%3Cg%20fill%3D%22%232a1457%22%3E%3Ccircle%20cx%3D%22-22%22%20cy%3D%22-22%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%22-22%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%22-22%22%20cy%3D%2222%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%228%22/%3E%3C/g%3E%20%3C/g%3E%20%3Cg%20stroke%3D%22%23ffd166%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20opacity%3D%22.9%22%3E%20%3Cpath%20d%3D%22M150%20390%20L-20%20560%22%20stroke-width%3D%225%22%20stroke-dasharray%3D%222%2014%22/%3E%20%3Cpath%20d%3D%22M70%20300%20L-60%20430%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%222%2012%22%20opacity%3D%22.7%22/%3E%20%3Cpath%20d%3D%22M225%20470%20L100%20600%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%222%2012%22%20opacity%3D%22.7%22/%3E%20%3C/g%3E%20%3Cg%20transform%3D%22translate%28270%20250%29%20rotate%2845%29%20scale%281.15%29%22%3E%20%3Cg%20transform%3D%22translate%2814%2018%29%22%20fill%3D%22%230a0620%22%20opacity%3D%22.45%22%20filter%3D%22url%28%23e-soft%29%22%3E%20%3Cpath%20d%3D%22M0%20-200%20C12%20-200%2018%20-185%2018%20-165%20L18%20-40%20L190%2040%20L190%2070%20L18%2030%20L16%20130%20L70%20170%20L70%20190%20L10%20178%20L0%20200%20L-10%20178%20L-70%20190%20L-70%20170%20L-16%20130%20L-18%2030%20L-190%2070%20L-190%2040%20L-18%20-40%20L-18%20-165%20C-18%20-185%20-12%20-200%200%20-200%20Z%22/%3E%20%3C/g%3E%20%3Cpath%20d%3D%22M0%20-200%20C12%20-200%2018%20-185%2018%20-165%20L18%20-40%20L190%2040%20L190%2070%20L18%2030%20L16%20130%20L70%20170%20L70%20190%20L10%20178%20L0%20200%20L-10%20178%20L-70%20190%20L-70%20170%20L-16%20130%20L-18%2030%20L-190%2070%20L-190%2040%20L-18%20-40%20L-18%20-165%20C-18%20-185%20-12%20-200%200%20-200%20Z%22%20fill%3D%22url%28%23e-plane%29%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cg%20fill%3D%22%23b57bff%22%3E%3Crect%20x%3D%2262%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2240%22%20rx%3D%228%22/%3E%3Crect%20x%3D%22-78%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2240%22%20rx%3D%228%22/%3E%3Crect%20x%3D%22122%22%20y%3D%2230%22%20width%3D%2214%22%20height%3D%2232%22%20rx%3D%227%22/%3E%3Crect%20x%3D%22-136%22%20y%3D%2230%22%20width%3D%2214%22%20height%3D%2232%22%20rx%3D%227%22/%3E%3C/g%3E%20%3Cpath%20d%3D%22M-7%20-170%20C-7%20-180%207%20-180%207%20-170%20L7%20-158%20L-7%20-158%20Z%22%20fill%3D%22%232a1457%22/%3E%20%3Cpath%20d%3D%22M0%20-140%20L0%20150%22%20stroke%3D%22%23c9b3ff%22%20stroke-width%3D%222%22%20opacity%3D%22.6%22/%3E%20%3Cpath%20d%3D%22M-2%20120%20L2%20120%20L4%20178%20L-4%20178%20Z%22%20fill%3D%22%23ffd166%22/%3E%20%3C/g%3E%20%3C/g%3E%3C/svg%3E">
+<meta name="claude:search" content="Night Voyage（ナイトボヤージュ）は、日本から出発して1日1回サイコロを振り、世界の国々を旅するすごろく型の学習ゲーム。到着した国で国名と首都を並べ替えや入力で答え、国旗・国の形・位置・首都を覚える。復習クイズ、大陸別の世界地図パズル、国の図鑑、アイテムやイベントマスがある。スマホ縦画面向けの地理クイズ・地図学習アプリ。">
+<style>
+:root{color-scheme:dark;--bg:#060a1c;--panel:#0e1631;--card:#121b3a;--line:#25325e;--ink:#e9edff;--sub:#98a4cf;--gold:#ffd166;--orange:#ff9f43;--violet:#9b6bff;--purple:#b57bff;--cyan:#6fd3ff;--ok:#5ee59b;--ng:#ff7b7b;--accent:#ffd166;--blue:#7b6cff;
+--AS:#ff9f6e;--EU:#6fa8ff;--AF:#ffd166;--NA:#6ee7a0;--SA:#c792ff;--OC:#4fe0d2}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+header{background:linear-gradient(120deg,#0b1136 0%,#1c1248 60%,#2a1457 100%);border-bottom:1px solid #4a2f8a;color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;display:flex;align-items:center;gap:12px}
+header .loc{flex:1;min-width:0}
+header .loc small{display:block;font-size:11px;color:var(--sub)}
+header .loc b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+header .stat{text-align:center;font-size:11px;color:#c9b8ff;line-height:1.2;background:#22164d;border:1px solid #5a3aa8;border-radius:10px;padding:4px 9px}
+header .stat b{display:block;font-size:16px;color:var(--gold)}
+main{flex:1;position:relative;overflow:hidden}
+.view{position:absolute;inset:0;display:none;flex-direction:column}
+.view.on{display:flex}
+nav{display:flex;background:linear-gradient(0deg,#140d33,#0c1232);border-top:1px solid #3d2a78;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:8px 0 6px;font-size:11px;color:#7481b0;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:21px;line-height:1;filter:grayscale(.6) brightness(.8)}
+nav button.on{color:var(--gold);font-weight:700;background:radial-gradient(ellipse at 50% 100%,#9b6bff33,transparent 70%)}
+nav button.on span{filter:none;transform:translateY(-1px)}
+/* space + earth */
+.mapwrap{flex:1;position:relative;overflow:hidden;touch-action:none;background:
+radial-gradient(1px 1px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 78% 8%,#fffb,transparent),radial-gradient(1.5px 1.5px at 40% 85%,#fff8,transparent),radial-gradient(1px 1px at 90% 60%,#fff9,transparent),radial-gradient(1px 1px at 25% 55%,#fff6,transparent),radial-gradient(1.5px 1.5px at 60% 30%,#cfe3ff,transparent),radial-gradient(1px 1px at 5% 90%,#fff8,transparent),radial-gradient(1px 1px at 55% 65%,#fff5,transparent),
+radial-gradient(ellipse at 85% 15%,#5b2a9a55,transparent 45%),radial-gradient(ellipse at 10% 80%,#3a1f7a55,transparent 50%),radial-gradient(ellipse at 50% 120%,#2a1c6a 0%,#0a0c28 55%,#05060f 100%)}
+.mapwrap::before{content:"";position:absolute;inset:0;background:radial-gradient(1px 1px at 30px 40px,#fff7,transparent),radial-gradient(1px 1px at 120px 90px,#fff5,transparent),radial-gradient(1px 1px at 170px 20px,#fff6,transparent),radial-gradient(1px 1px at 70px 150px,#fff4,transparent);background-size:200px 180px;pointer-events:none}
+svg.map{width:100%;height:100%;display:block;position:relative}
+.sph{fill:url(#ocean);stroke:#8a6bff;stroke-width:1.4;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 12px #9b6bff77)}
+.cty{fill:#1b2648;stroke:#3a4c84;stroke-width:.5;vector-effect:non-scaling-stroke}
+.cty.v{fill:var(--rc);fill-opacity:.82;stroke:#ffffff88}
+.cty.p{fill:#2b3a6b}
+.cty.cur{stroke:var(--gold);stroke-width:2.2}
+.cty.dest{fill:#3d3a1f}
+.bg{fill:#141c38;stroke:#27345e;stroke-width:.4;vector-effect:non-scaling-stroke}
+.link{stroke:#8fc3ff;stroke-width:1;opacity:.28;vector-effect:non-scaling-stroke}
+.route{stroke:var(--cyan);stroke-dasharray:4 4;fill:none;vector-effect:non-scaling-stroke;stroke-width:1.2;opacity:.55}
+.link.on,.route.on{stroke:var(--gold);stroke-width:3.5;opacity:1;stroke-dasharray:none;filter:drop-shadow(0 0 3px #ffb300)}
+.node{fill:#ffe7a0;stroke:#0a1130;stroke-width:.8;vector-effect:non-scaling-stroke;opacity:.85}
+.node.v{fill:#fff6d6;opacity:1;filter:drop-shadow(0 0 2px #ffd27a)}
+.node.dest{fill:var(--gold);stroke:#fff;stroke-width:2;opacity:1;animation:pulse 1.2s infinite;filter:drop-shadow(0 0 5px #ffb300)}
+.node.sel{fill:#ff5c7a;stroke:#fff;animation:none;filter:drop-shadow(0 0 6px #ff5c7a)}
+.ev{pointer-events:none;text-anchor:middle;dominant-baseline:central}
+.pin{pointer-events:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.mapbtn{position:absolute;right:10px;top:10px;background:#1f1548d9;border:1px solid #6a45c8;color:var(--ink);border-radius:20px;padding:6px 12px;font-size:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.panel{background:linear-gradient(180deg,#151240,var(--panel));border-top:1px solid #4a2f8a;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.big{background:linear-gradient(135deg,var(--gold),var(--orange));color:#2a1700;border-radius:14px;padding:13px;font-size:17px;font-weight:800;width:100%;box-shadow:0 3px 0 #a8620f,0 0 18px #ffb30033}
+.big:disabled{background:#27325c;color:#7481b0;box-shadow:0 3px 0 #1a2347}
+.big.blue{background:linear-gradient(135deg,var(--violet),#4e7dff);color:#fff;box-shadow:0 3px 0 #2e2f8f}
+.row{display:flex;gap:8px;align-items:center}
+.items{display:flex;gap:6px}
+.item{flex:1;background:#1b1646;border:1px solid #4b3596;border-radius:12px;padding:6px 2px;font-size:11px;text-align:center;line-height:1.25;color:var(--sub)}
+.item b{font-size:18px;display:block}
+.item:disabled{opacity:.4}
+.note{font-size:12px;color:var(--sub);text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:96px;overflow:auto}
+.chip{background:#2e2a14;border:1px solid #a8861e;color:#ffe8a3;border-radius:16px;padding:6px 10px;font-size:13px}
+.chip.sea{background:#10283f;border-color:#2f78ad;color:#bfe6ff}
+.chip:disabled{opacity:.35}
+.ghost{border:1px solid #5a3fa8;border-radius:10px;padding:8px 12px;font-size:13px;background:#121b3a;color:var(--ink)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#1d1650,#0e1631 45%);border-top:1.5px solid #8a5cff;border-radius:20px 20px 0 0;box-shadow:0 -8px 30px #000a;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:80%;overflow:auto;z-index:20;transform:translateY(105%);transition:transform .28s}
+.sheet.on{transform:none}
+.dim{position:absolute;inset:0;background:#02040cb0;z-index:19;display:none}
+.dim.on{display:block}
+.sheet h2{margin:0 0 4px;font-size:19px}
+.sheet .lead{color:var(--sub);font-size:13px;margin:0 0 12px}
+.slots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;min-height:44px;margin:10px 0}
+.slot,.tile{width:38px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+.slot{border:2px dashed #3c4c80;background:#0c1430}
+.slot.f{border:2px solid var(--violet);background:#1c2656;color:#fff}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 12px}
+.tile{background:linear-gradient(180deg,#ffe08a,var(--gold));color:#2a1700;box-shadow:0 3px 0 #a8620f}
+.tile.used{visibility:hidden}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+input.ans{width:100%;font-size:19px;padding:11px 12px;border:2px solid #34457a;background:#0c1430;color:var(--ink);border-radius:12px;margin:8px 0;-webkit-user-select:text;user-select:text}
+input.ans:focus{outline:none;border-color:var(--violet)}
+.res{font-weight:700;text-align:center;margin:6px 0}
+.res.ok{color:var(--ok)}.res.ng{color:var(--ng)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{border:1.5px solid #2c3b6e;border-radius:12px;padding:12px;text-align:left;font-size:16px;background:#152043;color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:#173d2d}.opt.ng{border-color:var(--ng);background:#44202a}
+.fact{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.fact .fl{font-size:54px;line-height:1}
+.fact .sil{width:76px;height:64px}
+.fact h3{margin:0;font-size:21px}
+.fact p{margin:2px 0 0;color:var(--sub);font-size:13px}
+dl.kv{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 12px;font-size:14px}
+dl.kv dt{color:#c9a8ff;white-space:nowrap;font-size:13px}
+dl.kv dd{margin:0}
+.sil path{fill:var(--rc,#8a93a0);stroke:var(--rc,#8a93a0);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.unk path{fill:#4a5684;stroke:#4a5684}
+.pad{padding:16px;overflow:auto;flex:1;background:radial-gradient(ellipse at 80% 0%,#3a1f7a88,transparent 50%),radial-gradient(ellipse at 50% 0%,#141a4a,var(--bg) 60%)}
+.card{background:linear-gradient(160deg,#1a1646,var(--card) 60%);border:1px solid #3d2f7a;border-radius:16px;padding:16px;margin-bottom:12px}
+.card h2{margin:0 0 6px;font-size:18px}
+.qhead{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-bottom:8px}
+.qbig{text-align:center;font-size:72px;line-height:1.1;margin:6px 0}
+.qname{text-align:center;font-size:24px;font-weight:700;margin:8px 0}
+.qmap{width:100%;height:230px;background:#0a1a44;border-radius:12px;display:block;margin:6px 0 10px;touch-action:none}
+.qsil{width:100%;height:150px;display:block;margin:4px 0 10px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rbtn{background:linear-gradient(160deg,#1a1646,var(--card) 60%);border:1px solid #3d2f7a;border-radius:14px;padding:14px;text-align:left}
+.rbtn b{display:block;font-size:16px}
+.bar{height:6px;background:#1f2a52;border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan))}
+.pz .bg{fill:#121a36}.pz .slotp{fill:#24305a;stroke:#5b6fae;stroke-width:.7;vector-effect:non-scaling-stroke}
+.pz .slotp.done{fill:var(--rc);stroke:#fff9}
+.pzhead{padding:8px 12px;background:linear-gradient(120deg,#0e1434,#1f1450);border-bottom:1px solid #4a2f8a}
+.tray{background:linear-gradient(180deg,#151240,var(--panel));border-top:1px solid #4a2f8a;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.piecebox{width:96px;height:80px;display:flex;align-items:center;justify-content:center;background:#0c1430;border:1px solid #2a3870;border-radius:12px;touch-action:none}
+.piecebox svg{overflow:visible}
+.pinfo{flex:1;min-width:0;font-size:13px}
+.pinfo b{font-size:17px;display:block}
+.drag{position:fixed;pointer-events:none;z-index:50;opacity:.9;filter:drop-shadow(0 0 6px #fff8)}
+.zgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.zc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:12px;min-height:86px;color:var(--ink)}
+.zc .f{font-size:30px;line-height:1.2}
+.zc svg{width:56px;height:36px}
+.zc.no{color:#5d6a98;background:#0d1430}
+.zh{font-weight:700;margin:16px 0 8px;display:flex;justify-content:space-between}
+#upd{position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(120deg,#2a1457,#3b1f7a);border:1.5px solid #b57bff;color:#fff;border-radius:14px;padding:8px 8px 8px 16px;font-size:14px;font-weight:800;box-shadow:0 0 24px #9b6bff66;z-index:40}
+#upd[hidden]{display:none}
+#upd button{height:44px;padding:0 18px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#2a1700;font-size:15px;font-weight:900}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 70px);transform:translateX(-50%);background:#22164ef0;border:1px solid #8a5cff;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:99;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+/* 3D dice */
+.dstage{perspective:600px;height:150px;display:flex;align-items:center;justify-content:center}
+.dbounce{animation:dbounce 1.3s ease-out}
+@keyframes dbounce{0%{transform:translateY(-60px)}40%{transform:translateY(0)}55%{transform:translateY(-18px)}70%{transform:translateY(0)}82%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+.cube{width:88px;height:88px;position:relative;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:16px;background:linear-gradient(145deg,#ffffff,#d7deff);box-shadow:inset 0 0 14px #5c6bc044;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12px;backface-visibility:hidden}
+.face.num{display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#3b2fd1}
+.pip{width:15px;height:15px;border-radius:50%;background:#1a1f4a;place-self:center}
+.pip.r{background:#e23b5a}
+.f1{transform:translateZ(44px)}.f2{transform:rotateY(180deg) translateZ(44px)}.f3{transform:rotateY(90deg) translateZ(44px)}.f4{transform:rotateY(-90deg) translateZ(44px)}.f5{transform:rotateX(90deg) translateZ(44px)}.f6{transform:rotateX(-90deg) translateZ(44px)}
+.dres{text-align:center;font-size:20px;font-weight:800;color:var(--gold);min-height:28px;opacity:0;transition:opacity .3s}
+.dres.on{opacity:1}
+/* stamp */
+.stamp{width:136px;height:136px;margin:2px auto 12px;border-radius:50%;border:4px double #ff5c7a;color:#ff5c7a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(#ff5c7a14,#ff5c7a05);transform:rotate(-12deg);animation:stamp .55s cubic-bezier(.2,1.5,.4,1) both;box-shadow:0 0 18px #ff5c7a33}
+.stamp.re{border-color:var(--cyan);color:var(--cyan);background:radial-gradient(#6fd3ff14,#6fd3ff05);box-shadow:0 0 18px #6fd3ff33}
+.stamp small{font-size:10px;font-weight:800;letter-spacing:.08em}
+.stamp .sf{font-size:34px;line-height:1.1}
+.stamp b{font-size:14px;max-width:110px;line-height:1.2}
+@keyframes stamp{0%{transform:rotate(-30deg) scale(2.6);opacity:0}60%{opacity:1}100%{transform:rotate(-12deg) scale(1);opacity:1}}
+.thud{animation:thud .3s .35s}
+@keyframes thud{30%{transform:translateY(4px)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="loc"><small>現在地</small><b id="hLoc">—</b></div>
+  <div class="stat">🔥連続<b id="hStreak">0日</b></div>
+  <div class="stat">🌍訪問<b id="hVisit">0</b></div>
+</header>
+<main>
+  <section class="view on" id="vTravel">
+    <div class="mapwrap" id="mapwrap"><svg class="map" id="map"></svg><button class="mapbtn" id="btnCenter">📍現在地</button></div>
+    <div class="panel" id="tPanel"></div>
+  </section>
+  <section class="view" id="vReview"><div class="pad" id="rv"></div></section>
+  <section class="view" id="vPuzzle"></section>
+  <section class="view" id="vZukan"><div class="pad" id="zk"></div></section>
+  <div class="dim" id="dim"></div>
+  <div class="sheet" id="sheet"></div>
+</main>
+<nav>
+  <button class="on" data-v="vTravel"><span>🗺️</span>旅</button>
+  <button data-v="vReview"><span>📝</span>復習</button>
+  <button data-v="vPuzzle"><span>🧩</span>パズル</button>
+  <button data-v="vZukan"><span>📖</span>図鑑</button>
+</nav>
+<div class="toast" id="toast"></div>
+<div id="upd" hidden><span>新しいバージョンがあります</span><button id="updBtn">更新</button></div>
+<script>
+const D=/*DATA*/null;
+const ICON="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22e-bgr%22%20cx%3D%2275%25%22%20cy%3D%2215%25%22%20r%3D%2295%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236a2fb8%22/%3E%3Cstop%20offset%3D%22.42%22%20stop-color%3D%22%232a1457%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a0f30%22/%3E%3C/radialGradient%3E%3CclipPath%20id%3D%22e-rr%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path%3D%22url%28%23e-rr%29%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22url%28%23e-bgr%29%22/%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22e-sea%22%20cx%3D%2240%25%22%20cy%3D%2230%25%22%20r%3D%2275%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233f7bff%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%231a3f9e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d1c5c%22/%3E%3C/radialGradient%3E%20%3ClinearGradient%20id%3D%22e-die%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffe49a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff9f43%22/%3E%3C/linearGradient%3E%20%3ClinearGradient%20id%3D%22e-plane%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22/%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23eee6ff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9b3ff%22/%3E%3C/linearGradient%3E%20%3Cfilter%20id%3D%22e-glow%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2216%22/%3E%3C/filter%3E%20%3Cfilter%20id%3D%22e-soft%22%20x%3D%22-20%25%22%20y%3D%22-20%25%22%20width%3D%22140%25%22%20height%3D%22140%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%228%22/%3E%3C/filter%3E%20%3CclipPath%20id%3D%22e-clip%22%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22380%22%20r%3D%22190%22/%3E%3C/clipPath%3E%20%3C/defs%3E%20%3Cg%20fill%3D%22%23ffffff%22%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2250%22%20r%3D%222%22%20opacity%3D%22.8%22/%3E%3Ccircle%20cx%3D%22250%22%20cy%3D%2230%22%20r%3D%221.6%22%20opacity%3D%22.7%22/%3E%3Ccircle%20cx%3D%22480%22%20cy%3D%22200%22%20r%3D%222%22%20opacity%3D%22.8%22/%3E%3Ccircle%20cx%3D%22470%22%20cy%3D%22480%22%20r%3D%221.6%22%20opacity%3D%22.6%22/%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22120%22%20r%3D%221.4%22%20opacity%3D%22.6%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22170%22%20r%3D%221.5%22%20opacity%3D%22.6%22/%3E%3C/g%3E%20%3Ccircle%20cx%3D%22150%22%20cy%3D%22380%22%20r%3D%22200%22%20fill%3D%22%239b6bff%22%20opacity%3D%22.55%22%20filter%3D%22url%28%23e-glow%29%22/%3E%20%3Ccircle%20cx%3D%22150%22%20cy%3D%22380%22%20r%3D%22190%22%20fill%3D%22url%28%23e-sea%29%22/%3E%20%3Cg%20clip-path%3D%22url%28%23e-clip%29%22%3E%20%3Cpath%20d%3D%22M40%20290%20C80%20250%20150%20255%20170%20290%20C188%20322%20160%20345%20135%20360%20C105%20378%2095%20415%2060%20410%20C25%20405%2015%20325%2040%20290%20Z%22%20fill%3D%22%236fd3ff%22%20opacity%3D%22.35%22/%3E%20%3Cpath%20d%3D%22M200%20240%20C250%20228%20310%20260%20318%20305%20C325%20345%20285%20355%20262%20382%20C242%20405%20255%20450%20225%20468%20C198%20484%20180%20440%20192%20405%20C202%20375%20178%20360%20184%20325%20C190%20290%20165%20250%20200%20240%20Z%22%20fill%3D%22%236fd3ff%22%20opacity%3D%22.35%22/%3E%20%3Cellipse%20cx%3D%22150%22%20cy%3D%22380%22%20rx%3D%22190%22%20ry%3D%2270%22%20fill%3D%22none%22%20stroke%3D%22%23bfe6ff%22%20stroke-width%3D%221.5%22%20opacity%3D%22.25%22/%3E%20%3Cellipse%20cx%3D%22150%22%20cy%3D%22380%22%20rx%3D%2275%22%20ry%3D%22190%22%20fill%3D%22none%22%20stroke%3D%22%23bfe6ff%22%20stroke-width%3D%221.5%22%20opacity%3D%22.25%22/%3E%20%3C/g%3E%20%3Ccircle%20cx%3D%22150%22%20cy%3D%22380%22%20r%3D%22190%22%20fill%3D%22none%22%20stroke%3D%22%23c9a8ff%22%20stroke-width%3D%223%22%20opacity%3D%22.8%22/%3E%20%3Cg%20fill%3D%22%23fff3c4%22%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%22300%22%20r%3D%226%22/%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22300%22%20r%3D%226%22/%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22420%22%20r%3D%226%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%28446%20304%29%20rotate%28-16%29%22%3E%20%3Crect%20x%3D%22-46%22%20y%3D%22-46%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2218%22%20fill%3D%22%237a3d00%22%20opacity%3D%22.45%22%20transform%3D%22translate%284%207%29%22/%3E%20%3Crect%20x%3D%22-46%22%20y%3D%22-46%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2218%22%20fill%3D%22url%28%23e-die%29%22%20stroke%3D%22%23fff4cf%22%20stroke-width%3D%222.5%22/%3E%20%3Cg%20fill%3D%22%232a1457%22%3E%3Ccircle%20cx%3D%22-22%22%20cy%3D%22-22%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%22-22%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%22-22%22%20cy%3D%2222%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%228%22/%3E%3C/g%3E%20%3C/g%3E%20%3Cg%20stroke%3D%22%23ffd166%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20opacity%3D%22.9%22%3E%20%3Cpath%20d%3D%22M150%20390%20L-20%20560%22%20stroke-width%3D%225%22%20stroke-dasharray%3D%222%2014%22/%3E%20%3Cpath%20d%3D%22M70%20300%20L-60%20430%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%222%2012%22%20opacity%3D%22.7%22/%3E%20%3Cpath%20d%3D%22M225%20470%20L100%20600%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%222%2012%22%20opacity%3D%22.7%22/%3E%20%3C/g%3E%20%3Cg%20transform%3D%22translate%28270%20250%29%20rotate%2845%29%20scale%281.15%29%22%3E%20%3Cg%20transform%3D%22translate%2814%2018%29%22%20fill%3D%22%230a0620%22%20opacity%3D%22.45%22%20filter%3D%22url%28%23e-soft%29%22%3E%20%3Cpath%20d%3D%22M0%20-200%20C12%20-200%2018%20-185%2018%20-165%20L18%20-40%20L190%2040%20L190%2070%20L18%2030%20L16%20130%20L70%20170%20L70%20190%20L10%20178%20L0%20200%20L-10%20178%20L-70%20190%20L-70%20170%20L-16%20130%20L-18%2030%20L-190%2070%20L-190%2040%20L-18%20-40%20L-18%20-165%20C-18%20-185%20-12%20-200%200%20-200%20Z%22/%3E%20%3C/g%3E%20%3Cpath%20d%3D%22M0%20-200%20C12%20-200%2018%20-185%2018%20-165%20L18%20-40%20L190%2040%20L190%2070%20L18%2030%20L16%20130%20L70%20170%20L70%20190%20L10%20178%20L0%20200%20L-10%20178%20L-70%20190%20L-70%20170%20L-16%20130%20L-18%2030%20L-190%2070%20L-190%2040%20L-18%20-40%20L-18%20-165%20C-18%20-185%20-12%20-200%200%20-200%20Z%22%20fill%3D%22url%28%23e-plane%29%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cg%20fill%3D%22%23b57bff%22%3E%3Crect%20x%3D%2262%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2240%22%20rx%3D%228%22/%3E%3Crect%20x%3D%22-78%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2240%22%20rx%3D%228%22/%3E%3Crect%20x%3D%22122%22%20y%3D%2230%22%20width%3D%2214%22%20height%3D%2232%22%20rx%3D%227%22/%3E%3Crect%20x%3D%22-136%22%20y%3D%2230%22%20width%3D%2214%22%20height%3D%2232%22%20rx%3D%227%22/%3E%3C/g%3E%20%3Cpath%20d%3D%22M-7%20-170%20C-7%20-180%207%20-180%207%20-170%20L7%20-158%20L-7%20-158%20Z%22%20fill%3D%22%232a1457%22/%3E%20%3Cpath%20d%3D%22M0%20-140%20L0%20150%22%20stroke%3D%22%23c9b3ff%22%20stroke-width%3D%222%22%20opacity%3D%22.6%22/%3E%20%3Cpath%20d%3D%22M-2%20120%20L2%20120%20L4%20178%20L-4%20178%20Z%22%20fill%3D%22%23ffd166%22/%3E%20%3C/g%3E%20%3C/g%3E%3C/svg%3E";
+const NS="http://www.w3.org/2000/svg";
+const $=s=>document.querySelector(s);
+const C=D.c, CODES=Object.keys(C);
+const REG={AS:"アジア",EU:"ヨーロッパ",AF:"アフリカ",NA:"北・中央アメリカ",SA:"南アメリカ",OC:"オセアニア"};
+const ITEM={d20:["🎲","20面サイコロ","1〜20マス進める"],just:["🎯","ぴったりサイコロ","1〜6の好きな目を選べる"],heli:["🚁","ヘリコプター","どの国へも直接飛べる"],ship:["⛴️","船のチケット","大洋ルートを1マスで渡れる（自動で使う）"]};
+const EVT={plane:["✈️","飛行機","訪れたことのある好きな国へワープできる"],exp:["🚄","特急","もう1マス進める"],nb:["🗺️","隣の国当てクイズ","正解するとアイテムがもらえる"],item:["🎁","アイテム","アイテムが1つもらえる"]};
+// adjacency
+const VN=D.vn||{},NODES=CODES.concat(Object.keys(VN));
+const cc=id=>VN[id]?VN[id].c:id, nx=id=>VN[id]||C[id];
+const ADJ={};NODES.forEach(k=>ADJ[k]=[]);
+D.e.forEach(([a,b,w])=>{ADJ[a].push([b,w]);ADJ[b].push([a,w]);});
+// ---------- utils ----------
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const rnd=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rnd(a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const flag=k=>{const a=C[k].a2;return String.fromCodePoint(...[...a].map(c=>127397+c.charCodeAt(0)))};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function norm(s){
+  s=String(s).normalize("NFKC").toLowerCase().replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
+  s=s.replace(/[ー‐－\-・･=＝\s.。、,，'’]/g,"").replace(/ヴァ/g,"バ").replace(/ヴィ/g,"ビ").replace(/ヴェ/g,"ベ").replace(/ヴォ/g,"ボ").replace(/ヴ/g,"ブ");
+  return s.replace(/[ァィゥェォャュョッヮ]/g,c=>({"ァ":"ア","ィ":"イ","ゥ":"ウ","ェ":"エ","ォ":"オ","ャ":"ヤ","ュ":"ユ","ョ":"ヨ","ッ":"ツ","ヮ":"ワ"}[c]));
+}
+const okName=(k,v)=>{const n=norm(v);return !!n&&[C[k].n,C[k].off,...C[k].al].some(x=>norm(x)===n)};
+const okCap=(k,v)=>{const n=norm(v);return !!n&&[C[k].cap,...C[k].cal].some(x=>norm(x)===n)};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)}
+// ---------- save ----------
+const KEY="world-sugoroku-v1";
+let S;
+function fresh(){return{cur:"JPN",at:"JPN",vis:{JPN:{n:1,d:today()}},pas:{},weak:{},roll:"",bonus:0,items:{d20:0,just:1,heli:0,ship:1},streak:{last:"",n:0},ev:{},revDay:"",pz:{},moves:0}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cur)return Object.assign(fresh(),s)}catch(e){}return fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+S=load();if(!S.at||!nx(S.at)||cc(S.at)!==S.cur)S.at=S.cur;
+// events
+function placeEvents(){
+  const types=["plane","plane","exp","exp","exp","nb","nb","item","item"];
+  while(Object.keys(S.ev).length<28){const k=pick(CODES);if(k===S.cur||S.ev[k])continue;S.ev[k]=pick(types)}
+}
+placeEvents();
+// streak
+(function(){const t=today();if(S.streak.last!==t){S.streak.n=S.streak.last===yday()?S.streak.n+1:1;S.streak.last=t;if(S.streak.n%7===0){const it=giveItem(true);setTimeout(()=>toast(`🔥${S.streak.n}日連続ログイン！ ${ITEM[it][0]}${ITEM[it][1]}をゲット`),600)}}save()})();
+function giveItem(silent){const r=Math.random();const it=r<.06?"heli":r<.28?"d20":r<.6?"just":"ship";S.items[it]=(S.items[it]||0)+1;save();if(!silent)toast(`${ITEM[it][0]} ${ITEM[it][1]}をゲット！`);return it}
+const visited=k=>!!S.vis[k];
+const known=k=>visited(k);
+const rollsLeft=()=>(S.roll!==today()?1:0)+S.bonus;
+// ---------- header ----------
+function header(){
+  const k=S.cur;$("#hLoc").textContent=known(k)&&HIDE!==k?flag(k)+" "+C[k].n:"？？？";
+  $("#hStreak").textContent=S.streak.n+"日";
+  $("#hVisit").textContent=Object.keys(S.vis).length+"/"+CODES.length;
+}
+// ---------- sheet ----------
+const sheet=$("#sheet"),dim=$("#dim");
+function openSheet(html,onClose){sheet.innerHTML=html;sheet.classList.add("on");dim.classList.add("on");sheet.scrollTop=0;sheet._close=onClose}
+function closeSheet(){sheet.classList.remove("on");dim.classList.remove("on");const f=sheet._close;sheet._close=null;if(f)f()}
+// ---------- silhouette svg ----------
+function silSVG(k,cls=""){const c=C[k];const b=c.bb;let w=b[2]-b[0],h=b[3]-b[1];const pad=Math.max(w,h,.001)*.08;
+  return `<svg class="sil ${cls}" viewBox="${b[0]-pad} ${b[1]-pad} ${w+pad*2} ${h+pad*2}" preserveAspectRatio="xMidYMid meet" style="--rc:var(--${c.pz})"><path d="${c.m||c.d}"/></svg>`}
+// ---------- fact card ----------
+function factHTML(k){const c=C[k];const v=S.vis[k];
+  return `<div class="fact"><div class="fl">${flag(k)}</div>${silSVG(k)}<div><h3>${esc(c.n)}</h3><p>首都：${esc(c.cap)}</p></div></div>
+  <dl class="kv"><dt>正式名称</dt><dd>${esc(c.off)}</dd><dt>地域</dt><dd>${esc(c.reg)}</dd><dt>公用語</dt><dd>${esc(c.lang)}</dd><dt>面積</dt><dd>${esc(c.area)}</dd><dt>時差</dt><dd>${esc(c.tz)}</dd><dt>国旗</dt><dd>${esc(c.flag)}</dd><dt>名物料理</dt><dd>${esc(c.dish)}</dd>
+  ${c.her?`<dt>世界遺産</dt><dd>${esc(c.her)}</dd>`:""}${c.sight?`<dt>見どころ</dt><dd>${esc(c.sight)}</dd>`:""}${c.triv?`<dt>雑学</dt><dd>${esc(c.triv)}</dd>`:""}
+  ${v?`<dt>訪問</dt><dd>${v.n}回（初訪問 ${v.d}）</dd>`:""}</dl>`}
+// ================= MAP =================
+const map=$("#map"),wrap=$("#mapwrap");
+const EL={},DOT={};
+let VB={x:0,y:0,w:D.W,h:D.H},VBT=null;
+function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function buildMap(){
+  map.innerHTML=`<defs><radialGradient id="ocean" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#143a86"/><stop offset=".7" stop-color="#0b2461"/><stop offset="1" stop-color="#1a1050"/></radialGradient></defs>`;
+  mk("path",{d:D.sph,class:"sph"},map);
+  const g0=mk("g",{},map);D.bg.forEach(d=>mk("path",{d,class:"bg"},g0));
+  const g1=mk("g",{},map);
+  CODES.forEach(k=>{const c=C[k];if(c.d)EL[k]=mk("path",{d:c.d,class:"cty","data-k":k,style:`--rc:var(--${c.pz})`},g1)});
+  const gl=mk("g",{},map);
+  D.e.forEach(([a,b,w])=>{const A=nx(a),B=nx(b);const cls=w>=3?"route":"link";const ls=[];
+    if(Math.abs(A.kx-B.kx)<D.W/2)ls.push(mk("line",{x1:A.kx,y1:A.ky,x2:B.kx,y2:B.ky,class:cls},gl));
+    else{const[L,R]=A.kx<B.kx?[A,B]:[B,A];const my=(L.ky+R.ky)/2;ls.push(mk("line",{x1:L.kx,y1:L.ky,x2:0,y2:my,class:cls},gl),mk("line",{x1:R.kx,y1:R.ky,x2:D.W,y2:my,class:cls},gl))}
+    LINK[[a,b].sort().join("|")]=ls});
+  const gn=mk("g",{},map);
+  NODES.forEach(id=>{const p=nx(id),c=C[cc(id)];NODE[id]=mk("circle",{cx:p.kx,cy:p.ky,r:1,class:"node","data-k":cc(id),"data-n":id,style:`--rc:var(--${c.pz})`},gn)});
+  EVG=mk("g",{},map);PIN=mk("g",{class:"pin"},map);
+  PIN.innerHTML=PINDOT;
+}
+const LINK={},NODE={};
+const PINDOT=`<circle r="9" fill="#ffd16633"/><circle r="5" fill="#ffd166" stroke="#fff" stroke-width="1.5"/><circle r="1.6" fill="#7a4a00"/>`;
+let EVG,PIN,PINAT=null;
+function scale(){const r=wrap.getBoundingClientRect();return Math.min(r.width/VB.w,r.height/VB.h)||1}
+function paintMap(){
+  const ds=MOVE?MOVE.dests:{};const dc={};for(const n in ds)dc[cc(n)]=1;
+  CODES.forEach(k=>{const cls=(visited(k)?" v":S.pas[k]?" p":"")+(k===S.cur?" cur":"");if(EL[k])EL[k].setAttribute("class","cty"+cls+(dc[k]?" dest":""))});
+  NODES.forEach(id=>{const k=cc(id);const cls=(visited(k)?" v":S.pas[k]?" p":"")+(id===S.at?" cur":"");NODE[id].setAttribute("class","node"+cls+(ds[id]?" dest":"")+(MOVE&&MOVE.sel===id?" sel":""))});
+  for(const key in LINK)LINK[key].forEach(l=>l.classList.remove("on"));
+  if(MOVE&&MOVE.sel){const p=MOVE.dests[MOVE.sel].path;for(let i=1;i<p.length;i++)(LINK[[p[i-1],p[i]].sort().join("|")]||[]).forEach(l=>l.classList.add("on"))}
+  EVG.innerHTML="";
+  for(const k in S.ev){const c=C[k];const t=mk("text",{x:c.kx,y:c.ky,class:"ev"},EVG);t.textContent=EVT[S.ev[k]][0];t.dataset.k=k}
+  sizeMarks();
+}
+function sizeMarks(){const s=scale();const u=1/s;
+  const ds=MOVE?MOVE.dests:{};
+  for(const k in NODE)NODE[k].setAttribute("r",(ds[k]?(MOVE.sel===k?9:7):3)*u);
+  EVG.querySelectorAll("text").forEach(t=>{const c=C[t.dataset.k];t.setAttribute("font-size",12*u);t.setAttribute("y",c.ky-11*u)});
+  const p=PINAT||[nx(S.at).kx,nx(S.at).ky];PIN.setAttribute("transform",`translate(${p[0]} ${p[1]}) scale(${u*1.3})`);
+}
+function applyVB(){map.setAttribute("viewBox",`${VB.x} ${VB.y} ${VB.w} ${VB.h}`);sizeMarks()}
+function fitTo(codes,instant,clamp){
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  const c0=C[codes[0]],b0=c0.bb,R=Math.max(70,(b0[2]-b0[0])*0.8,(b0[3]-b0[1])*0.8);
+  codes.forEach((k,i)=>{let b=C[k].bb;if(i>0&&clamp)b=[Math.max(b[0],c0.cx-R),Math.max(b[1],c0.cy-R),Math.min(b[2],c0.cx+R),Math.min(b[3],c0.cy+R)];if(b[2]<b[0]||b[3]<b[1])b=[C[k].cx,C[k].cy,C[k].cx,C[k].cy];x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3])});
+  let w=Math.max(x1-x0,28),h=Math.max(y1-y0,20);const cx=(x0+x1)/2,cy=(y0+y1)/2;
+  const r=wrap.getBoundingClientRect();const asp=(r.width||360)/(r.height||400);
+  w*=1.35;h*=1.35;if(w/h<asp)w=h*asp;else h=w/asp;
+  if(w>D.W){w=D.W;h=w/asp}
+  const t={x:cx-w/2,y:cy-h/2,w,h};
+  if(instant){VB=t;applyVB();return}
+  const f={...VB},t0=performance.now();VBT=t;
+  (function step(n){if(VBT!==t)return;const p=Math.min(1,(n-t0)/450),e=1-Math.pow(1-p,3);VB={x:f.x+(t.x-f.x)*e,y:f.y+(t.y-f.y)*e,w:f.w+(t.w-f.w)*e,h:f.h+(t.h-f.h)*e};applyVB();if(p<1)requestAnimationFrame(step)})(t0);
+}
+function fitPts(ids,instant){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;ids.forEach(id=>{const p=nx(id);x0=Math.min(x0,p.kx);y0=Math.min(y0,p.ky);x1=Math.max(x1,p.kx);y1=Math.max(y1,p.ky)});
+  let w=Math.max((x1-x0)*1.3,30),h=Math.max((y1-y0)*1.3,24);const cx=(x0+x1)/2,cy=(y0+y1)/2;const r=wrap.getBoundingClientRect();const asp=(r.width||360)/(r.height||400);
+  if(w/h<asp)w=h*asp;else h=w/asp;if(w>D.W){w=D.W;h=w/asp}animVB({x:cx-w/2,y:cy-h/2,w,h},instant)}
+function animVB(t,instant){if(instant){VB=t;applyVB();return}const f={...VB},t0=performance.now();VBT=t;
+  (function st(n){if(VBT!==t)return;const p=Math.min(1,(n-t0)/450),e=1-Math.pow(1-p,3);VB={x:f.x+(t.x-f.x)*e,y:f.y+(t.y-f.y)*e,w:f.w+(t.w-f.w)*e,h:f.h+(t.h-f.h)*e};applyVB();if(p<1)requestAnimationFrame(st)})(t0)}
+function focusCur(instant){const ks=MOVE?[S.at,...Object.keys(MOVE.dests)]:[S.at,...ADJ[S.at].filter(([b,w])=>w<3).map(x=>x[0])];fitPts(ks,instant)}
+// pan/zoom
+(function(){
+  const pts=new Map();let start=null,moved=false;
+  wrap.addEventListener("pointerdown",e=>{if(e.target.closest(".mapbtn"))return;wrap.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});VBT=null;moved=false;start={vb:{...VB},pts:new Map([...pts].map(([i,p])=>[i,{...p}]))}});
+  wrap.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    const s=scale(),r=wrap.getBoundingClientRect();const arr=[...pts.values()],arr0=[...start.pts.values()];
+    if(arr.length===1&&arr0.length===1){const dx=arr[0].x-arr0[0].x,dy=arr[0].y-arr0[0].y;if(Math.hypot(dx,dy)>8)moved=true;if(moved){VB={...start.vb,x:start.vb.x-dx/s,y:start.vb.y-dy/s};applyVB()}}
+    else if(arr.length>=2&&arr0.length>=2){moved=true;const d0=Math.hypot(arr0[0].x-arr0[1].x,arr0[0].y-arr0[1].y),d1=Math.hypot(arr[0].x-arr[1].x,arr[0].y-arr[1].y);
+      const k=Math.min(Math.max(d0/d1,0.05),20);const s0=Math.min(r.width/start.vb.w,r.height/start.vb.h);
+      const mx0=(arr0[0].x+arr0[1].x)/2-r.left,my0=(arr0[0].y+arr0[1].y)/2-r.top,mx=(arr[0].x+arr[1].x)/2-r.left,my=(arr[0].y+arr[1].y)/2-r.top;
+      const wx=start.vb.x+mx0/s0,wy=start.vb.y+my0/s0;let w=Math.min(Math.max(start.vb.w*k,.04),D.W*1.2),h=start.vb.h*(w/start.vb.w);const s1=Math.min(r.width/w,r.height/h);
+      VB={x:wx-mx/s1,y:wy-my/s1,w,h};applyVB()}});
+  const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
+    if(!moved&&pts.size===0&&e.type==="pointerup"){const el=document.elementFromPoint(e.clientX,e.clientY);tapAt(el,e.clientX,e.clientY)}
+    start={vb:{...VB},pts:new Map([...pts].map(([i,p])=>[i,{...p}]))}};
+  wrap.addEventListener("pointerup",up);wrap.addEventListener("pointercancel",up);
+  wrap.addEventListener("wheel",e=>{e.preventDefault();const r=wrap.getBoundingClientRect(),s=scale();const k=e.deltaY>0?1.15:1/1.15;const wx=VB.x+(e.clientX-r.left)/s,wy=VB.y+(e.clientY-r.top)/s;let w=Math.min(Math.max(VB.w*k,.04),D.W*1.2),h=VB.h*w/VB.w;const s1=Math.min(r.width/w,r.height/h);VB={x:wx-(e.clientX-r.left)/s1,y:wy-(e.clientY-r.top)/s1,w,h};applyVB()},{passive:false});
+})();
+function tapAt(el,x,y){
+  let k=el&&el.dataset&&el.dataset.k;
+  if(MOVE){const ds=MOVE.dests;let n=el&&el.dataset&&el.dataset.n;
+    if(!n||!ds[n]){const r=wrap.getBoundingClientRect(),s=scale();let best=null;
+      for(const c in ds){const p=nx(c);const sx=(p.kx-VB.x)*s+r.left,sy=(p.ky-VB.y)*s+r.top;const d=Math.hypot(sx-x,sy-y);if((d<26||cc(c)===k)&&(!best||d<best[1]))best=[c,d]}
+      n=best&&best[0]}
+    if(n&&ds[n])selectDest(n);return}
+  if(!k){const r=wrap.getBoundingClientRect(),s=scale();let best=null;for(const c of CODES){const sx=(C[c].kx-VB.x)*s+r.left,sy=(C[c].ky-VB.y)*s+r.top;const d=Math.hypot(sx-x,sy-y);if(d<14&&(!best||d<best[1]))best=[c,d]}if(best)k=best[0]}
+  if(k&&HELI){HELI=false;heliTo(k);return}
+  if(k){openSheet(visited(k)?factHTML(k)+`<div style="height:10px"></div><button class="big blue" onclick="closeSheet()">閉じる</button>`:`<h2>？？？</h2><p class="lead">まだ訪れていない国です。すごろくで訪れると情報が見られます。</p>${silSVG(k,"unk")}<div style="height:10px"></div><button class="big blue" onclick="closeSheet()">閉じる</button>`)}
+}
+$("#btnCenter").onclick=()=>focusCur();
+// ================= TRAVEL =================
+let MOVE=null,HIDE=null; // {n, dests:{k:{path,t}}, sel}
+let HELI=false;
+function computeDests(n){
+  const ship=S.items.ship||0,par=new Map(),fin={};const key=(k,t,r)=>k+"|"+t+"|"+r;
+  const q=[[S.at,0,n]];par.set(key(S.at,0,n),null);const same={};
+  while(q.length){const[k,t,r]=q.shift();
+    if(r===0){const tg=cc(k)===S.cur?same:fin;if(k!==S.at&&(!tg[k]||tg[k].t>t))tg[k]={t,key:key(k,t,r)};continue}
+    for(const[b,w] of ADJ[k]){const nq=[];if(w<=r)nq.push([b,t,r-w]);if(w===3&&t<ship&&r>=1)nq.push([b,t+1,r-1]);
+      for(const st of nq){const kk=key(...st);if(!par.has(kk)){par.set(kk,key(k,t,r));q.push(st)}}}}
+  const F=Object.keys(fin).length?fin:same;const out={};for(const k in F){fin[k]=F[k];const path=[];let c=fin[k].key;while(c){path.unshift(c.split("|")[0]);c=par.get(c)}out[k]={path,t:fin[k].t}}
+  return out;
+}
+const dirOf=(a,b)=>{const dx=nx(b).kx-nx(a).kx,dy=nx(b).ky-nx(a).ky;const ang=Math.atan2(-dy,dx)*180/Math.PI;const dirs=["東","北東","北","北西","西","南西","南","南東"];return dirs[Math.round(((ang+360)%360)/45)%8]};
+const nm=id=>{const k=cc(id);return known(k)?flag(k)+" "+C[k].n+(VN[id]?"（"+VN[id].n+"）":""):"？？？"};
+function tPanel(){
+  const p=$("#tPanel");header();setTimeout(()=>typeof showUpd==="function"&&showUpd(),0);
+  if(MOVE&&MOVE.anim){p.innerHTML=`<div class="note" style="font-size:15px">移動中…</div>`;return}
+  if(MOVE&&MOVE.sel){const d=MOVE.dests[MOVE.sel];
+    p.innerHTML=`<div style="font-size:15px"><b>${esc(nm(MOVE.sel))}</b> へ行く</div>
+    <div class="note" style="text-align:left">ルート：${d.path.map(k=>esc(nm(k))).join(" → ")}${d.t?`（⛴️船のチケットを${d.t}枚使う）`:""}</div>
+    <div class="row"><button class="ghost" style="flex:1" onclick="MOVE.sel=null;paintMap();tPanel()">選び直す</button><button class="big" style="flex:2" onclick="go()">ここへ行く</button></div>`;return}
+  if(MOVE){const ks=Object.keys(MOVE.dests);
+    p.innerHTML=`<div class="row"><div style="flex:1;font-size:17px;font-weight:700">🎲 出た目 <span style="color:var(--accent);font-size:26px">${MOVE.n}</span></div><span class="note">行ける国 ${ks.length}か所</span></div>
+    <div class="note" style="text-align:left">黄色く光っている点が、ちょうど${MOVE.n}マスで行ける国です。点をタップして行き先を選ぼう</div>
+    <div class="chips">${ks.map(b=>`<button class="chip" onclick="selectDest('${b}')">${esc(known(cc(b))?nm(b):"？？？（"+dirOf(S.at,b)+"）")}</button>`).join("")}</div>`;return}
+  const n=rollsLeft();
+  const it=S.items;
+  p.innerHTML=`<button class="big" ${n?"":"disabled"} onclick="rollDice()">🎲 サイコロを振る${n?`（あと${n}回）`:""}</button>
+  ${n?"":`<div class="note">今日のサイコロは振り終わりました。また明日！<br>復習クイズで全問正解すると、もう1回振れます</div>`}
+  <div class="items">${["d20","just","heli","ship"].map(i=>`<button class="item" ${it[i]&&i!=="ship"?"":"disabled"} onclick="useItem('${i}')"><b>${ITEM[i][0]}</b>${ITEM[i][1]}<br>×${it[i]||0}</button>`).join("")}</div>`;
+}
+function selectDest(k){if(!MOVE||!MOVE.dests[k]||MOVE.anim)return;MOVE.sel=k;paintMap();fitPts(MOVE.dests[k].path);tPanel()}
+function go(){
+  const k=MOVE.sel,d=MOVE.dests[k];S.items.ship-=d.t;MOVE.anim=true;tPanel();
+  const path=d.path;let i=0;
+  const K=cc(k);
+  const hop=()=>{i++;if(i>=path.length){PINAT=null;PIN.innerHTML=PINDOT;S.at=k;const same=S.cur===K;S.cur=K;MOVE=null;S.moves++;save();paintMap();focusCur();tPanel();if(same){toast("同じ国の中を移動しました");return}arrive(K);return}
+    const A=nx(path[i-1]),B=nx(path[i]);const w=(ADJ[path[i-1]].find(x=>x[0]===path[i])||[0,1])[1];const seam=Math.abs(A.kx-B.kx)>D.W/2;const t0=performance.now(),dur=seam?10:(w>=3?1000:560);
+    const ang=Math.atan2(B.ky-A.ky,B.kx-A.kx)*180/Math.PI;
+    PIN.innerHTML=w>=3?`<circle r="11" fill="#6fd3ff33"/><text font-size="17" text-anchor="middle" dominant-baseline="central">🚢</text>`:`<circle r="11" fill="#ffd16633"/><text font-size="17" text-anchor="middle" dominant-baseline="central" transform="rotate(${ang+45})">✈️</text>`;
+    (function f(n){const p=Math.min(1,(n-t0)/dur);PINAT=[A.kx+(B.kx-A.kx)*p,A.ky+(B.ky-A.ky)*p];sizeMarks();
+      if(p<1)requestAnimationFrame(f);else{const pc=cc(path[i]);if(path[i]!==k&&!visited(pc))S.pas[pc]=1;S.at=path[i];paintMap();setTimeout(hop,120)}})(t0)};
+  hop();
+}
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function faceHTML(v,d20){if(d20)return `<div class="face num">${v}</div>`;let h="";for(let i=0;i<9;i++)h+=PIPS[v].includes(i)?`<i class="pip${v===1?" r":""}"></i>`:"<i></i>";return h}
+function startMove(n,label){
+  const d20=label.includes("20");const others=shuffle(d20?[...Array(20)].map((_,i)=>i+1).filter(x=>x!==n):[1,2,3,4,5,6].filter(x=>x!==n));
+  const vals=[n,...others];
+  openSheet(`<p class="lead" style="text-align:center">${label}</p><div class="dstage"><div class="dbounce"><div class="cube" id="cube">${vals.slice(0,6).map((v,i)=>`<div class="face f${i+1}${d20?" num":""}">${d20?v:faceHTML(v)}</div>`).join("")}</div></div></div><div class="dres" id="dres">${n} マス！</div>`);
+  const cube=$("#cube");const sx=-(2+rnd(2))*360,sy=(2+rnd(2))*360;
+  cube.style.transform=`rotateX(${sx}deg) rotateY(${sy}deg) rotateZ(${rnd(360)}deg)`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{cube.style.transition="transform 1.3s cubic-bezier(.15,.75,.25,1)";cube.style.transform="rotateX(-14deg) rotateY(18deg) rotateZ(0deg)"}));
+  setTimeout(()=>$("#dres").classList.add("on"),1300);
+  setTimeout(()=>{closeSheet();beginMove(n)},2200);
+}
+function beginMove(n){const ds=computeDests(n);if(!Object.keys(ds).length){toast("海を渡るには3マス必要なので、今回は動けませんでした");tPanel();return}MOVE={n,dests:ds,sel:null};paintMap();focusCur();tPanel()}
+function rollDice(){if(!rollsLeft())return;if(S.roll!==today())S.roll=today();else S.bonus--;save();startMove(1+rnd(6),"サイコロ")}
+function useItem(i){
+  if(!S.items[i]||MOVE)return;
+  if(i==="d20"){S.items.d20--;save();startMove(1+rnd(20),"20面サイコロ")}
+  if(i==="just"){openSheet(`<h2>🎯 ぴったりサイコロ</h2><p class="lead">進みたいマス数を選んでね</p><div class="row" style="flex-wrap:wrap;justify-content:center">${[1,2,3,4,5,6].map(n=>`<button class="big blue" style="width:30%" onclick="S.items.just--;save();closeSheet();beginMove(${n})">${n}</button>`).join("")}</div><div style="height:10px"></div><button class="ghost" style="width:100%" onclick="closeSheet()">やめる</button>`)}
+  if(i==="heli"){openSheet(`<h2>🚁 ヘリコプター</h2><p class="lead">地図で行きたい国をタップしてね。まだ行ったことのない国でもOK！</p><button class="big blue" onclick="HELI=true;closeSheet();fitTo(CODES);toast('行きたい国をタップ')">地図で選ぶ</button><div style="height:8px"></div><button class="ghost" style="width:100%" onclick="closeSheet()">やめる</button>`)}
+}
+function heliTo(k){if(k===S.cur){HELI=true;toast("ここが現在地です。別の国をタップ");return}
+  openSheet(`<h2>🚁 ヘリコプター</h2><p class="lead">${known(k)?flag(k)+" "+esc(C[k].n):"この国（？？？）"}へ飛びますか？</p><button class="big" id="hgo">飛ぶ</button><div style="height:8px"></div><button class="ghost" style="width:100%" id="hno">別の国を選ぶ</button>`);
+  $("#hgo").onclick=()=>{S.items.heli--;S.cur=k;S.at=k;save();closeSheet();paintMap();focusCur();tPanel();setTimeout(()=>arrive(k),300)};
+  $("#hno").onclick=()=>{closeSheet();HELI=true;toast("行きたい国をタップ")}}
+// ---------- arrival ----------
+function arrive(k){
+  HIDE=k;header();
+  if(visited(k)){quizInput(k,()=>afterArrive(k))}
+  else quizAnagram(k,()=>afterArrive(k));
+}
+function afterArrive(k){
+  HIDE=null;const first=!visited(k);
+  if(first)S.vis[k]={n:1,d:today()};else S.vis[k].n++;
+  delete S.pas[k];save();header();paintMap();
+  openSheet(`<h2>${first?"🎉 はじめての国！":"✈️ また来たよ"}</h2><div class="stamp${first?"":" re"}"><small>${first?"VISITED":"再訪 "+S.vis[k].n+"回目"}</small><div class="sf">${flag(k)}</div><b>${esc(C[k].n)}</b><small>${today().replace(/-/g,".")}</small></div>${factHTML(k)}<div style="height:12px"></div><button class="big blue" id="okArr">OK</button>`);
+  sheet.classList.add("thud");setTimeout(()=>sheet.classList.remove("thud"),800);
+  $("#okArr").onclick=()=>{closeSheet();setTimeout(()=>event(k),250)};
+}
+function wrongMark(k){S.weak[k]=(S.weak[k]||0)+1;save()}
+function quizAnagram(k,done){
+  const steps=[["国名","n"],["首都","cap"]];let si=0,miss=0;
+  const run=()=>{
+    const [lab,f]=steps[si];const ans=C[k][f];const chars=[...ans].filter(ch=>ch!=="・"&&ch!==" ");
+    let tiles=chars.map((ch,i)=>({ch,i}));if(chars.length>1){let t;do{t=shuffle(tiles)}while(t.map(x=>x.ch).join("")===chars.join(""));tiles=t}
+    let built=[];
+    const render=(msg)=>{
+      openSheet(`<h2>${si===0?"？？？に到着！":flag(k)+" "+esc(C[k].n)+"に到着！"}</h2><p class="lead">文字を並べ替えて、この国の<b>${lab}</b>を答えよう（${chars.length}文字）</p>
+      <div class="slots" id="slots">${chars.map((_,i)=>`<div class="slot${built[i]?" f":""}" data-i="${i}">${built[i]?esc(built[i].ch):""}</div>`).join("")}</div>
+      <div class="tiles">${tiles.map((t,j)=>`<button class="tile${built.includes(t)?" used":""}" data-j="${j}">${esc(t.ch)}</button>`).join("")}</div>
+      ${msg||""}<div class="row"><button class="ghost" style="flex:1" id="giveup">わからない</button><button class="ghost" style="flex:1" id="clr">やり直す</button></div>`);
+      sheet.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{const t=tiles[b.dataset.j];if(built.includes(t))return;built.push(t);if(built.length===chars.length)check();else render()});
+      sheet.querySelectorAll(".slot").forEach(s=>s.onclick=()=>{const i=+s.dataset.i;if(built[i]){built=built.slice(0,i);render()}});
+      $("#clr").onclick=()=>{built=[];render()};
+      $("#giveup").onclick=()=>reveal();
+    };
+    const check=()=>{
+      if(built.map(t=>t.ch).join("")===chars.join("")){render(`<div class="res ok">⭕ 正解！ ${esc(ans)}</div>`);setTimeout(next,900)}
+      else{miss++;built=[];if(miss>=3){reveal();return}render(`<div class="res ng">❌ ちがうよ${miss===2?`（ヒント：最初の文字は「${esc(chars[0])}」）`:""}</div>`);$("#slots").classList.add("shake")}
+    };
+    const reveal=()=>{wrongMark(k);openSheet(`<h2>正解は…</h2><div class="qname">${esc(ans)}</div><p class="lead" style="text-align:center">復習クイズで優先して出題されます</p><button class="big blue" id="nx">次へ</button>`);$("#nx").onclick=next};
+    const next=()=>{si++;miss=0;if(si<steps.length)run();else done()};
+    render();
+  };
+  run();
+}
+function quizInput(k,done){
+  const steps=[["国名",okName,"n"],["首都",okCap,"cap"]];let si=0,miss=0;
+  const run=(msg)=>{const[lab,fn,f]=steps[si];
+    openSheet(`<h2>${si===0?"？？？に到着！":flag(k)+" "+esc(C[k].n)+"に到着！"}</h2><p class="lead">${si===0?"2回目の訪問。この国の名前を入力しよう":"この国の首都を入力しよう"}（ひらがな・カタカナOK）</p>
+    <input class="ans" id="ans" autocomplete="off" autocapitalize="off" placeholder="${lab}を入力">${msg||""}
+    <div class="row"><button class="ghost" style="flex:1" id="giveup">わからない</button><button class="big blue" style="flex:2" id="go">答える</button></div>`);
+    const inp=$("#ans");setTimeout(()=>inp.focus(),300);
+    const go=()=>{if(!inp.value.trim())return;inp.blur();if(fn(k,inp.value)){openSheet(`<div class="res ok" style="font-size:20px">⭕ 正解！</div><div class="qname">${esc(C[k][f])}</div>`);setTimeout(next,900)}else{miss++;if(miss>=3)reveal();else run(`<div class="res ng">❌ ちがうよ（あと${3-miss}回）${miss===2?`ヒント：「${esc([...C[k][f]][0])}」から始まる`:""}</div>`)}};
+    $("#go").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};$("#giveup").onclick=()=>reveal();
+  };
+  const reveal=()=>{wrongMark(k);const f=steps[si][2];openSheet(`<h2>正解は…</h2><div class="qname">${esc(C[k][f])}</div><button class="big blue" id="nx">次へ</button>`);$("#nx").onclick=next};
+  const next=()=>{si++;miss=0;if(si<steps.length)run();else done()};
+  run();
+}
+// ---------- events ----------
+function event(k){
+  const t=S.ev[k];if(!t){tPanel();return}
+  delete S.ev[k];placeEvents();save();paintMap();
+  const[ic,nm,ds]=EVT[t];
+  if(t==="item"){const it=giveItem(true);openSheet(`<h2>${ic} アイテムマス！</h2><div class="qbig">${ITEM[it][0]}</div><div class="qname">${ITEM[it][1]}</div><p class="lead" style="text-align:center">${ITEM[it][2]}</p><button class="big blue" onclick="closeSheet();tPanel()">やったー</button>`)}
+  if(t==="exp"){openSheet(`<h2>${ic} 特急マス！</h2><p class="lead">${ds}</p><button class="big" onclick="closeSheet();beginMove(1)">1マス進む</button>`)}
+  if(t==="plane"){const vs=Object.keys(S.vis).filter(x=>x!==S.cur);
+    openSheet(`<h2>${ic} 飛行機マス！</h2><p class="lead">${ds}</p>${vs.length?`<div class="chips" style="max-height:220px">${vs.map(v=>`<button class="chip" onclick="warp('${v}')">${flag(v)} ${esc(C[v].n)}</button>`).join("")}</div>`:`<p class="lead">まだワープできる国がありません</p>`}<div style="height:10px"></div><button class="ghost" style="width:100%" onclick="closeSheet();tPanel()">ここにとどまる</button>`)}
+  if(t==="nb"){neighborQuiz(k)}
+}
+function warp(v){S.cur=v;S.at=v;S.vis[v].n++;save();closeSheet();paintMap();focusCur();tPanel();toast(`✈️ ${C[v].n}へワープ！`)}
+function nearest(k,n,filter){return CODES.filter(x=>x!==k&&(!filter||filter(x))).map(x=>[x,Math.hypot(C[x].cx-C[k].cx,C[x].cy-C[k].cy)]).sort((a,b)=>a[1]-b[1]).slice(0,n).map(x=>x[0])}
+function cNb(k){const r=new Set();NODES.filter(id=>cc(id)===k).forEach(id=>ADJ[id].forEach(([b,w])=>{if(cc(b)!==k)r.add(cc(b)+"|"+w)}));return [...r].map(x=>{const[a,w]=x.split("|");return[a,+w]})}
+function neighborQuiz(k){
+  const nb=[...new Set(cNb(k).filter(x=>x[1]===1).map(x=>x[0]))];if(!nb.length){const it=giveItem(true);openSheet(`<h2>🗺️ 隣の国当てクイズ</h2><p class="lead">この国は陸続きの隣国がないので、アイテムをプレゼント！ ${ITEM[it][0]}${ITEM[it][1]}</p><button class="big blue" onclick="closeSheet();tPanel()">OK</button>`);return}
+  const ans=pick(nb);const set=new Set([k,...cNb(k).map(x=>x[0])]);const wrong=shuffle(nearest(k,12,x=>!set.has(x))).slice(0,3);
+  const opts=shuffle([ans,...wrong]);
+  openSheet(`<h2>🗺️ 隣の国当てクイズ</h2><p class="lead">${flag(k)} ${esc(C[k].n)}と隣り合っている国はどれ？</p><div class="opts">${opts.map(o=>`<button class="opt" data-o="${o}">${flag(o)} ${esc(C[o].n)}</button>`).join("")}</div><div id="nbr"></div>`);
+  sheet.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{sheet.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.o===ans)x.classList.add("ok")});
+    if(b.dataset.o===ans){const it=giveItem(true);$("#nbr").innerHTML=`<div class="res ok">⭕ 正解！ ${ITEM[it][0]}${ITEM[it][1]}をゲット</div><button class="big blue" onclick="closeSheet();tPanel()">OK</button>`}
+    else{b.classList.add("ng");$("#nbr").innerHTML=`<div class="res ng">❌ 残念！</div><button class="big blue" onclick="closeSheet();tPanel()">OK</button>`}});
+}
+// ================= REVIEW =================
+let RQ=null;
+const QT=["flag","sil","cap","mapname","maptap"];
+const QTN={flag:"国旗 → 国名",sil:"国の形 → 国名",cap:"国名 → 首都",mapname:"地図 → 国名",maptap:"国名 → 地図"};
+function reviewHome(){
+  const weakN=Object.values(S.weak).filter(v=>v>0).length;const got=S.revDay===today();
+  $("#rv").innerHTML=`<div class="card"><h2>📝 復習クイズ（5問）</h2><p class="note" style="text-align:left">訪れた国から5種類の問題がランダムに出ます。間違えた国ほど出やすくなります。</p>
+  <p style="font-size:14px">🎁 今日の全問正解ボーナス：<b>${got?"受け取り済み":"サイコロ+1回 ＆ アイテム"}</b><br>😣 苦手な国：<b>${weakN}か国</b></p>
+  <button class="big" onclick="reviewStart()">スタート</button></div>
+  <div class="card"><h2>出題される問題</h2><p class="note" style="text-align:left;line-height:1.8">${QT.map(t=>"・"+QTN[t]).join("<br>")}</p></div>`;
+}
+function wpick(pool){const ws=pool.map(k=>1+3*(S.weak[k]||0));let r=Math.random()*ws.reduce((a,b)=>a+b,0);for(let i=0;i<pool.length;i++){r-=ws[i];if(r<=0)return pool[i]}return pool[0]}
+function reviewStart(){
+  const pool=Object.keys(S.vis);const qs=[];let last=null;
+  for(let i=0;i<5;i++){let k,n=0;do{k=wpick(pool)}while(k===last&&pool.length>1&&++n<10);last=k;qs.push({k,t:pick(QT)})}
+  RQ={qs,i:0,ok:0};reviewQ();
+}
+function distract(k,n){const near=nearest(k,14);return shuffle(near).slice(0,n)}
+function qMapSVG(k,cls){const near=nearest(k,8);const ks=[k,...near];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;ks.forEach(c=>{const b=C[c].bb;x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3])});
+  let w=(x1-x0)*1.15+10,h=(y1-y0)*1.15+10;const cx=(x0+x1)/2,cy=(y0+y1)/2;const asp=1.5;if(w/h<asp)w=h*asp;else h=w/asp;const u=w/340;
+  let s=`<svg class="qmap ${cls||""}" id="qmap" viewBox="${cx-w/2} ${cy-h/2} ${w} ${h}">`;D.bg.forEach(d=>s+=`<path class="bg" d="${d}"/>`);
+  CODES.forEach(c=>{const o=C[c];const hl=cls!=="tap"&&c===k;if(o.d)s+=`<path class="cty" data-k="${c}" d="${o.d}" ${hl?'style="fill:#ff5c7a;stroke:#fff"':""}/>`;if(hl&&o.la<4)s+=`<circle cx="${o.cx}" cy="${o.cy}" r="${7*u}" fill="none" stroke="#e2573f" stroke-width="${2*u}"/>`;});
+  return s+"</svg>"}
+function reviewQ(){
+  const q=RQ.qs[RQ.i],k=q.k,c=C[k];let body="",opts=null;
+  if(q.t==="flag"){body=`<div class="qbig">${flag(k)}</div><p class="lead" style="text-align:center">この国旗の国は？</p>`;opts=[k,...distract(k,3)].map(x=>[x,C[x].n])}
+  if(q.t==="sil"){body=silSVG(k,"qsil")+`<p class="lead" style="text-align:center">この形の国は？</p>`;body=body.replace('class="sil qsil','class="sil qsil');opts=[k,...distract(k,3)].map(x=>[x,C[x].n])}
+  if(q.t==="cap"){body=`<div class="qname">${flag(k)} ${esc(c.n)}</div><p class="lead" style="text-align:center">この国の首都は？</p>`;opts=[k,...distract(k,3)].map(x=>[x,C[x].cap])}
+  if(q.t==="mapname"){body=qMapSVG(k)+`<p class="lead" style="text-align:center">赤くなっている国は？</p>`;opts=[k,...distract(k,3)].map(x=>[x,C[x].n])}
+  if(q.t==="maptap"){body=`<div class="qname">${esc(c.n)}はどこ？</div>`+qMapSVG(k,"tap")+`<p class="lead" style="text-align:center">地図をタップして答えよう（ピンチで拡大できます）</p>`}
+  $("#rv").innerHTML=`<div class="card"><div class="qhead"><span>${RQ.i+1} / 5</span><span>${QTN[q.t]}</span></div>${body}
+  ${opts?`<div class="opts">${shuffle(opts).map(([x,t])=>`<button class="opt" data-o="${x}">${esc(t)}</button>`).join("")}</div>`:""}<div id="qres"></div></div>`;
+  if(q.t==="sil"){const sv=$("#rv .sil");sv.classList.add("qsil")}
+  if(opts)$("#rv").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{$("#rv").querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.o===k)x.classList.add("ok")});if(b.dataset.o!==k)b.classList.add("ng");answer(b.dataset.o===k)});
+  if(q.t==="maptap")mapTap(k);const qm=$("#qmap");if(qm)qdots(qm,qm.getAttribute("viewBox").split(" ").map(Number));
+}
+function qdots(sv,vb){const r=sv.getBoundingClientRect();const s=Math.min(r.width/vb[2],r.height/vb[3]);sv.querySelectorAll(".qdot").forEach(d=>{d.setAttribute("r",4/s);d.style.display=(+d.dataset.s)*s<12?"":"none"})}
+function mapTap(k){
+  const sv=$("#qmap");let vb=sv.getAttribute("viewBox").split(" ").map(Number);const pts=new Map();let st=null,moved=false,done=false;
+  const sc=()=>{const r=sv.getBoundingClientRect();return Math.min(r.width/vb[2],r.height/vb[3])};
+  sv.onpointerdown=e=>{sv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;st={vb:vb.slice(),p:[...pts.values()].map(p=>({...p}))}};
+  sv.onpointermove=e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const a=[...pts.values()],s=sc();
+    if(a.length===1&&st.p.length===1){const dx=a[0].x-st.p[0].x,dy=a[0].y-st.p[0].y;if(Math.hypot(dx,dy)>8)moved=true;if(moved){vb=[st.vb[0]-dx/s,st.vb[1]-dy/s,st.vb[2],st.vb[3]];sv.setAttribute("viewBox",vb.join(" "));qdots(sv,vb)}}
+    else if(a.length>=2&&st.p.length>=2){moved=true;const d0=Math.hypot(st.p[0].x-st.p[1].x,st.p[0].y-st.p[1].y),d1=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);const f=d0/d1;const cx=st.vb[0]+st.vb[2]/2,cy=st.vb[1]+st.vb[3]/2;const w=Math.max(st.vb[2]*f,.04),h=st.vb[3]*w/st.vb[2];vb=[cx-w/2,cy-h/2,w,h];sv.setAttribute("viewBox",vb.join(" "));qdots(sv,vb)}};
+  sv.onpointerup=e=>{pts.delete(e.pointerId);if(!moved&&!done&&pts.size===0){const r=sv.getBoundingClientRect(),s=sc();const ox=(r.width-vb[2]*s)/2,oy=(r.height-vb[3]*s)/2;const wx=vb[0]+(e.clientX-r.left-ox)/s,wy=vb[1]+(e.clientY-r.top-oy)/s;
+      const el=document.elementFromPoint(e.clientX,e.clientY);let hit=el&&el.dataset&&el.dataset.k;
+      const tk=C[k];const dk=Math.hypot(tk.cx-wx,tk.cy-wy)*s;if(dk<18)hit=k;
+      if(!hit)return;done=true;const ok=hit===k;
+      const t=sv.querySelector(`[data-k="${k}"]`);sv.querySelectorAll(`[data-k="${k}"]`).forEach(x=>x.style.fill="#2e9a5b");if(!ok)sv.querySelectorAll(`[data-k="${hit}"]`).forEach(x=>x.style.fill="#d6453d");
+      answer(ok,ok?"":`タップしたのは ${known(hit)?C[hit].n:"別の国"}。正解は緑の国です`)}
+    st={vb:vb.slice(),p:[...pts.values()].map(p=>({...p}))}};
+}
+function answer(ok,extra){
+  const k=RQ.qs[RQ.i].k;if(ok){RQ.ok++;S.weak[k]=Math.max(0,(S.weak[k]||0)-1)}else wrongMark(k);save();
+  $("#qres").innerHTML=`<div class="res ${ok?"ok":"ng"}">${ok?"⭕ 正解！":"❌ 残念！"} ${flag(k)} ${esc(C[k].n)}（首都：${esc(C[k].cap)}）</div>${extra?`<p class="note">${esc(extra)}</p>`:""}<button class="big blue" onclick="reviewNext()">${RQ.i<4?"次の問題":"結果を見る"}</button>`;
+}
+function reviewNext(){RQ.i++;if(RQ.i<5){reviewQ();window.scrollTo(0,0);$("#rv").scrollTop=0;return}
+  let rw="";if(RQ.ok===5&&S.revDay!==today()){S.revDay=today();S.bonus++;const it=giveItem(true);rw=`<p class="res ok">🎁 全問正解ボーナス！<br>🎲 サイコロ+1回 ＆ ${ITEM[it][0]}${ITEM[it][1]}</p>`;save();tPanel()}
+  else if(RQ.ok===5)rw=`<p class="note">今日のボーナスは受け取り済みです</p>`;
+  $("#rv").innerHTML=`<div class="card" style="text-align:center"><h2>結果</h2><div class="qbig" style="font-size:56px">${RQ.ok} / 5</div>${rw}<button class="big" onclick="reviewStart()">もう一度</button><div style="height:8px"></div><button class="ghost" style="width:100%" onclick="reviewHome()">もどる</button></div>`;RQ=null}
+// ================= PUZZLE =================
+let PZ=null;
+const PZREG={ALL:"世界全体",...REG};
+function pzMembers(r){return r==="ALL"?CODES.slice():CODES.filter(k=>C[k].pz===r)}
+function pzHome(){
+  const v=$("#vPuzzle");
+  v.innerHTML=`<div class="pad"><div class="card"><h2>🧩 世界地図パズル</h2><p class="note" style="text-align:left">国のピースを地図の正しい場所までドラッグしよう。訪れた国は国名・国旗・首都がわかる。まだ訪れていない国は形だけがヒント！</p></div>
+  <div class="rgrid">${Object.keys(PZREG).map(r=>{const m=pzMembers(r),d=(S.pz[r]||[]).length;return `<button class="rbtn" ${r==="ALL"?'style="grid-column:1/-1"':""} onclick="pzStart('${r}')"><b>${PZREG[r]}${r==="ALL"?"（全"+m.length+"か国）":""}</b><span class="note">${d} / ${m.length}</span><div class="bar"><i style="width:${d/m.length*100}%"></i></div></button>`}).join("")}</div></div>`;
+}
+function pzStart(r){
+  const mem=pzMembers(r);S.pz[r]=S.pz[r]||[];
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;mem.forEach(k=>{const b=C[k].bb;x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3])});
+  const pad=(x1-x0)*.04;PZ={r,mem,vb:[x0-pad,y0-pad,x1-x0+pad*2,y1-y0+pad*2],queue:shuffle(mem.filter(k=>!S.pz[r].includes(k))),qi:0};
+  const v=$("#vPuzzle");
+  v.innerHTML=`<div class="row pzhead"><button class="ghost" onclick="pzHome()">← もどる</button><b style="flex:1;text-align:center">${PZREG[r]}</b><span class="note" id="pzc"></span><button class="ghost" style="padding:6px 9px;font-size:12px" onclick="pzRestartAsk()">はじめから</button></div>
+  <div class="mapwrap" id="pzwrap"><svg class="map pz" id="pzmap" viewBox="${PZ.vb.join(" ")}" preserveAspectRatio="xMidYMid meet"></svg><button class="mapbtn" onclick="pzReset()">全体を表示</button></div>
+  <div class="tray" id="tray"></div>`;
+  const sv=$("#pzmap");let s="";D.bg.forEach(d=>s+=`<path class="bg" d="${d}"/>`);
+  CODES.forEach(k=>{if(C[k].pz!==r&&C[k].d)s+=`<path class="bg" d="${C[k].d}"/>`});
+  mem.forEach(k=>{const c=C[k];const dn=S.pz[r].includes(k)?" done":"";s+=`<path class="slotp${dn}" data-k="${k}" d="${c.m||c.d}" style="--rc:var(--${c.pz})"/>`;});
+  sv.innerHTML=s;pzZoom();pzTray();
+}
+function pzRestartAsk(){const r=PZ.r;openSheet(`<h2>🧩 はじめから</h2><p class="lead">「${PZREG[r]}」のパズルではめたピースをすべて外して、最初からやり直しますか？<br>（訪れた国や図鑑の記録は消えません）</p><button class="big" onclick="S.pz['${r}']=[];save();closeSheet();pzStart('${r}')">はじめからやる</button><div style="height:8px"></div><button class="ghost" style="width:100%" onclick="closeSheet()">やめる</button>`)}
+function pzReset(){const t=PZ.vb.slice(),f=PZ.v.slice(),t0=performance.now();(function st(n){const p=Math.min(1,(n-t0)/350),e=1-Math.pow(1-p,3);PZ.v=f.map((x,i)=>x+(t[i]-x)*e);pzApply();if(p<1)requestAnimationFrame(st)})(t0)}
+function pzScale(){const r=$("#pzmap").getBoundingClientRect();return Math.min(r.width/PZ.v[2],r.height/PZ.v[3])}
+function pzApply(){const sv=$("#pzmap");if(!sv)return;sv.setAttribute("viewBox",PZ.v.join(" "));const s=pzScale();
+  sv.querySelectorAll(".pzdot").forEach(d=>{const c=C[d.dataset.k],px=(c.la||0)*s;d.setAttribute("r",5/s);d.style.display=px<12?"":"none"})}
+function pzZoom(){
+  PZ.v=PZ.vb.slice();const wrap=$("#pzwrap"),sv=$("#pzmap");const pts=new Map();let st=null;
+  const snap=()=>{st={v:PZ.v.slice(),p:[...pts.values()].map(p=>({...p}))}};
+  wrap.addEventListener("pointerdown",e=>{if(e.target.closest(".mapbtn"))return;wrap.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});snap()});
+  wrap.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const a=[...pts.values()],r=sv.getBoundingClientRect();
+    const s0=Math.min(r.width/st.v[2],r.height/st.v[3]);
+    if(a.length===1&&st.p.length===1){PZ.v=[st.v[0]-(a[0].x-st.p[0].x)/s0,st.v[1]-(a[0].y-st.p[0].y)/s0,st.v[2],st.v[3]];pzApply()}
+    else if(a.length>=2&&st.p.length>=2){const d0=Math.hypot(st.p[0].x-st.p[1].x,st.p[0].y-st.p[1].y),d1=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+      const ox=(r.width-st.v[2]*s0)/2,oy=(r.height-st.v[3]*s0)/2;const m0x=(st.p[0].x+st.p[1].x)/2-r.left-ox,m0y=(st.p[0].y+st.p[1].y)/2-r.top-oy;
+      const wx=st.v[0]+m0x/s0,wy=st.v[1]+m0y/s0;const w=Math.min(Math.max(st.v[2]*d0/d1,.04),PZ.vb[2]*1.5),h=st.v[3]*w/st.v[2];const s1=s0*st.v[2]/w;
+      const ox1=(r.width-w*s1)/2,oy1=(r.height-h*s1)/2;const mx=(a[0].x+a[1].x)/2-r.left-ox1,my=(a[0].y+a[1].y)/2-r.top-oy1;
+      PZ.v=[wx-mx/s1,wy-my/s1,w,h];pzApply()}});
+  const up=e=>{pts.delete(e.pointerId);snap()};wrap.addEventListener("pointerup",up);wrap.addEventListener("pointercancel",up);
+  wrap.addEventListener("wheel",e=>{e.preventDefault();const r=sv.getBoundingClientRect(),s=pzScale();const ox=(r.width-PZ.v[2]*s)/2,oy=(r.height-PZ.v[3]*s)/2;const mx=e.clientX-r.left-ox,my=e.clientY-r.top-oy;const wx=PZ.v[0]+mx/s,wy=PZ.v[1]+my/s;const k=e.deltaY>0?1.15:1/1.15;const w=Math.min(Math.max(PZ.v[2]*k,.04),PZ.vb[2]*1.5),h=PZ.v[3]*w/PZ.v[2];const s1=s*PZ.v[2]/w;PZ.v=[wx-mx/s1,wy-my/s1,w,h];pzApply()},{passive:false});
+  pzApply();
+}
+function pzName(k){return visited(k)?flag(k)+" "+C[k].n:(S.pz[PZ.r].includes(k)?C[k].n:"？？？")}
+function pzTray(){
+  const t=$("#tray");$("#pzc").textContent=S.pz[PZ.r].length+" / "+PZ.mem.length;
+  if(!PZ.queue.length){t.innerHTML=`<div class="pinfo" style="text-align:center"><b>🎉 コンプリート！</b>${PZREG[PZ.r]}をすべてはめました</div><button class="ghost" onclick="S.pz[PZ.r]=[];save();pzStart(PZ.r)">もう一度</button>`;return}
+  PZ.qi=(PZ.qi+PZ.queue.length)%PZ.queue.length;const k=PZ.queue[PZ.qi],c=C[k],vis=visited(k);
+  t.innerHTML=`<button class="ghost" onclick="PZ.qi--;pzTray()">◀</button><div class="piecebox" id="pbox">${silSVG(k,vis?"":"unk").replace('class="sil','style="width:84px;height:68px" class="sil')}</div><div class="pinfo"><b>${esc(pzName(k))}</b>${vis?"首都："+esc(c.cap):"まだ訪れていない国"}<br><span class="note">ドラッグして地図へ・残り${PZ.queue.length}</span></div><button class="ghost" onclick="PZ.qi++;pzTray()">▶</button>`;
+  pzDrag(k);
+}
+function pzGhost(k,unk){ // piece at current map scale (min 20px)
+  const c=C[k],b=c.bb,s=pzScale();let w=(b[2]-b[0])*s,h=(b[3]-b[1])*s;const m=Math.max(w,h,.01);const k2=m<20?20/m:1;w*=k2;h*=k2;
+  return {w,h,html:`<svg width="${w}" height="${h}" viewBox="${b[0]} ${b[1]} ${b[2]-b[0]||.01} ${b[3]-b[1]||.01}" style="overflow:visible"><path d="${c.m||c.d}" fill="${unk?"#9aa2ab":`var(--${c.pz})`}" stroke="#333" stroke-width="${1.2/(s*k2)}"/></svg>`};
+}
+function pzDrag(k){
+  const box=$("#pbox");let ghost=null,G=null;const c=C[k];const LIFT=50;
+  box.onpointerdown=e=>{e.preventDefault();box.setPointerCapture(e.pointerId);G=pzGhost(k,!visited(k));ghost=document.createElement("div");ghost.className="drag";ghost.innerHTML=G.html;document.body.appendChild(ghost);mv(e)};
+  const mv=e=>{if(!ghost)return;ghost.style.left=(e.clientX-G.w/2)+"px";ghost.style.top=(e.clientY-G.h/2-LIFT)+"px"};
+  box.onpointermove=mv;
+  box.onpointerup=e=>{if(!ghost)return;ghost.remove();ghost=null;
+    const sv=$("#pzmap"),r=sv.getBoundingClientRect();const px=e.clientX,py=e.clientY-LIFT;if(py>r.bottom||py<r.top)return;
+    const pt=sv.createSVGPoint();pt.x=px;pt.y=py;const m=pt.matrixTransform(sv.getScreenCTM().inverse());
+    const b=c.bb,tx=(b[0]+b[2])/2,ty=(b[1]+b[3])/2,s=pzScale();const d=Math.hypot(m.x-tx,m.y-ty)*s;
+    const tol=Math.max(22,Math.min(G.w,G.h)*.35);
+    if(d<tol){S.pz[PZ.r].push(k);save();PZ.queue.splice(PZ.qi,1);sv.querySelectorAll(`[data-k="${k}"]`).forEach(x=>x.classList.add("done"));toast(visited(k)?"⭕ "+C[k].n:"⭕ 正解！ この国は「"+C[k].n+"」");pzTray()}
+    else{box.classList.add("shake");setTimeout(()=>box.classList.remove("shake"),400)}};
+  box.onpointercancel=()=>{if(ghost){ghost.remove();ghost=null}};
+}
+// ================= ZUKAN =================
+function zukan(){
+  const n=Object.keys(S.vis).length;let s=`<div class="card"><h2>📖 図鑑</h2><p style="margin:0;font-size:14px">訪れた国：<b>${n} / ${CODES.length}</b></p><div class="bar"><i style="width:${n/CODES.length*100}%"></i></div><p class="note" style="text-align:left;margin-bottom:0">データは2026年時点のものです ・ ver ${VER}</p></div>`;
+  for(const r in REG){const m=pzMembers(r).sort((a,b)=>(visited(b)-visited(a))||C[a].n.localeCompare(C[b].n,"ja"));const v=m.filter(visited).length;
+    s+=`<div class="zh"><span>${REG[r]}</span><span class="note">${v} / ${m.length}</span></div><div class="zgrid">${m.map(k=>visited(k)?`<button class="zc" onclick="zDetail('${k}')"><div class="f">${flag(k)}</div>${esc(C[k].n)}</button>`:`<button class="zc no" onclick="zDetail('${k}')">${silSVG(k,"unk")}<div>？？？</div></button>`).join("")}</div>`}
+  s+=`<div style="height:24px"></div><button class="ghost" style="width:100%;color:#b33" onclick="resetAsk()">記録をリセット</button>`;
+  $("#zk").innerHTML=s;
+}
+function resetAsk(){openSheet(`<h2>記録をリセット</h2><p class="lead">訪れた国・アイテム・パズルの記録がすべて消えて、日本からやり直しになります。</p><button class="big" onclick="try{localStorage.removeItem(KEY)}catch(e){};S=fresh();placeEvents();save();location.reload()">リセットする</button><div style="height:8px"></div><button class="ghost" style="width:100%" onclick="closeSheet()">やめる</button>`)}
+function zDetail(k){openSheet((visited(k)?factHTML(k):`<h2>？？？</h2><p class="lead">まだ訪れていない国です</p>${silSVG(k,"unk")}`)+`<div style="height:12px"></div><button class="big blue" onclick="closeSheet()">閉じる</button>`)}
+// ================= NAV =================
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(MOVE&&b.dataset.v!=="vTravel"){toast("移動中は旅の画面から離れられません");return}if(HELI)HELI=false;
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===b.dataset.v));
+  if(b.dataset.v==="vReview"&&!RQ)reviewHome();if(b.dataset.v==="vPuzzle")pzHome();if(b.dataset.v==="vZukan")zukan();if(b.dataset.v==="vTravel"){applyVB();}});
+dim.onclick=()=>{};
+// ================= OFFLINE / UPDATE =================
+const VER="1.0";
+let WAITING=null,RELOADING=false;
+function showUpd(){const busy=MOVE||sheet.classList.contains("on");$("#upd").hidden=!(WAITING&&!busy)}
+$("#updBtn").onclick=()=>{if(!WAITING)return;save();$("#updBtn").textContent="更新中…";WAITING.postMessage("skip")};
+new MutationObserver(showUpd).observe(sheet,{attributes:true,attributeFilter:["class"]});
+try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")&&!window.claude){
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!RELOADING){RELOADING=true;location.reload()}});
+  navigator.serviceWorker.register("sw.js").then(reg=>{
+    const found=w=>{if(!w)return;const ok=()=>{if(w.state==="installed"&&navigator.serviceWorker.controller){WAITING=w;showUpd()}};ok();w.addEventListener("statechange",ok)};
+    found(reg.waiting);found(reg.installing);reg.addEventListener("updatefound",()=>found(reg.installing));
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)reg.update().catch(()=>{})});
+  }).catch(()=>{});
+}}catch(e){}
+// ================= INIT =================
+buildMap();paintMap();header();tPanel();
+requestAnimationFrame(()=>focusCur(true));
+window.addEventListener("resize",()=>focusCur(true));
+if(!S.seenIntro){S.seenIntro=1;save();openSheet(`<div style="display:flex;align-items:center;gap:14px;margin-bottom:8px"><img src="${ICON}" alt="" style="width:76px;height:76px;border-radius:17px;box-shadow:0 0 24px #9b6bff66"><h2 style="margin:0;font-size:24px">Night Voyage</h2></div><p class="lead">1日1回サイコロを振って、日本から世界を旅しよう！</p><p style="font-size:14px;line-height:1.7">・はじめての国では国名と首都を並べ替えで答える<br>・2回目以降は入力で答える<br>・🎁✈️🚄🗺️ のマスにはいいことがある<br>・復習クイズで全問正解すると、サイコロがもう1回振れる<br>・パズルと図鑑はいつでも遊べる</p><button class="big" onclick="closeSheet()">旅に出る</button>`)}
+</script>
+</body>
+</html>
